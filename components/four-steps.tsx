@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type SyntheticEvent } from 'react';
+import { useState, type SyntheticEvent } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Eye, EyeOff, Home, Info, Plus, TrendingUp, X } from 'lucide-react';
 import { formatMYR } from '@/lib/calculator';
@@ -244,12 +244,6 @@ export function FourSteps({
   const [plansOpen, setPlansOpen] = useState(false);
   const page: FourStepsPage = findPage(pageId) ?? FOUR_STEPS_PAGES[0];
 
-  // Remember where the reader got to, so Step 1 can offer to continue there next time.
-  // Step 1 itself is not recorded: it is where everyone lands from the menu.
-  useEffect(() => {
-    if (page.id !== '1' && state.lastPage !== page.id) update({ lastPage: page.id });
-  }, [page, state.lastPage, update]);
-
   const isInvest = state.intent === 'invest';
   const elig = loanEligibility({
     income: state.income,
@@ -324,7 +318,6 @@ export function FourSteps({
       done: false,
     },
   ];
-  const resume = findPage(state.lastPage);
 
   const eligRows = [
     { label: 'Net income (80% of your gross)', value: rm(elig.net) },
@@ -374,16 +367,6 @@ export function FourSteps({
         {tabs}
       </div>
 
-      {page.id === '1' && resume && (
-        <Link href={pageHref(resume.id)} className="fs-resume">
-          <span>
-            Welcome back. You were on <strong>Step {resume.step}: {resume.short}</strong>.
-          </span>
-          <span className="fs-resume-go">
-            Continue <ArrowRight size={16} aria-hidden="true" />
-          </span>
-        </Link>
-      )}
 
       <section className="fs-card fs-sheet" aria-labelledby="fs-page-title">
         <div className="fs-step-head">
