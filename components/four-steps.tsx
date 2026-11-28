@@ -310,12 +310,12 @@ export function FourSteps({
 
   const intentTitle = INTENTS.find((item) => item.id === state.intent)?.title ?? '';
   const steps = [
-    { n: 1, title: 'Know why', status: intentTitle, done: true },
-    { n: 2, title: 'Loan eligibility', status: `Eligible for ${rmk(elig.loan)}`, done: elig.loan > 0 },
-    { n: 3, title: `View ${VIEWING_GOAL}`, status: `${viewedCount} of ${VIEWING_GOAL} viewed`, done: viewedCount >= VIEWING_GOAL },
+    { n: 1, title: 'Step 1', status: intentTitle, done: true },
+    { n: 2, title: 'Step 2', status: `Eligible for ${rmk(elig.loan)}`, done: elig.loan > 0 },
+    { n: 3, title: 'Step 3', status: `${viewedCount} of ${VIEWING_GOAL} viewed`, done: viewedCount >= VIEWING_GOAL },
     {
       n: 4,
-      title: 'Decide',
+      title: 'Step 4',
       status: decision
         ? `${pick?.name} · ${decision.passed} of 2 checks`
         : viewings.length
