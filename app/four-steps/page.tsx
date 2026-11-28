@@ -59,7 +59,7 @@ export default function FourStepsPage() {
           { name: TITLE, path: '/four-steps' },
         ])}
       />
-      <FourSteps page="cover" />
+      <FourSteps page="1" />
     </main>
   );
 }

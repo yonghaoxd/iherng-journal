@@ -45,4 +45,5 @@ export function firstPageOf(step: number): FourStepsPage {
   return FOUR_STEPS_PAGES.find((page) => page.step === step) ?? FOUR_STEPS_PAGES[0];
 }
 
-export const pageHref = (id: string) => `/four-steps/${id}`;
+/** Step 1 lives at /four-steps itself, so the menu link opens straight on it. */
+export const pageHref = (id: string) => (id === '1' ? '/four-steps' : `/four-steps/${id}`);

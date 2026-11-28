@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type SyntheticEvent } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Eye, EyeOff, Info, Plus, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Eye, EyeOff, Home, Info, Plus, TrendingUp, X } from 'lucide-react';
 import { formatMYR } from '@/lib/calculator';
 import { NumericInput } from '@/components/numeric-input';
 import {
@@ -222,18 +222,19 @@ const EMPTY_DRAFT: Draft = { name: '', price: '', rent: '', channel: 'Subsale' }
 
 /**
  * Sean's four basic steps as a notebook the reader fills in one page at a time.
- * `page` is a page id from FOUR_STEPS_PAGES, or 'cover' for /four-steps itself.
+ * `page` is a page id from FOUR_STEPS_PAGES; /four-steps itself opens on Step 1.
  * Saved in this browser only.
  */
 export function FourSteps({ page: pageId }: { page: string }) {
   const [state, update] = useFourSteps();
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
   const [plansOpen, setPlansOpen] = useState(false);
-  const page: FourStepsPage | null = findPage(pageId) ?? null;
+  const page: FourStepsPage = findPage(pageId) ?? FOUR_STEPS_PAGES[0];
 
-  // Remember the page, so the cover can offer to continue here next time.
+  // Remember where the reader got to, so Step 1 can offer to continue there next time.
+  // Step 1 itself is not recorded: it is where everyone lands from the menu.
   useEffect(() => {
-    if (page && state.lastPage !== page.id) update({ lastPage: page.id });
+    if (page.id !== '1' && state.lastPage !== page.id) update({ lastPage: page.id });
   }, [page, state.lastPage, update]);
 
   const isInvest = state.intent === 'invest';
@@ -310,7 +311,6 @@ export function FourSteps({ page: pageId }: { page: string }) {
       done: false,
     },
   ];
-  const current = (steps.find((step) => !step.done) ?? steps[3]).n;
   const resume = findPage(state.lastPage);
 
   const eligRows = [
@@ -324,21 +324,21 @@ export function FourSteps({ page: pageId }: { page: string }) {
   const numberField = (key: 'income' | 'debts' | 'age') => (value: number | '') =>
     update({ [key]: value === '' ? 0 : value });
 
-  const index = page ? FOUR_STEPS_PAGES.indexOf(page) : -1;
+  const index = FOUR_STEPS_PAGES.indexOf(page);
   const prev = index > 0 ? FOUR_STEPS_PAGES[index - 1] : null;
-  const next = index >= 0 && index < FOUR_STEPS_PAGES.length - 1 ? FOUR_STEPS_PAGES[index + 1] : null;
-  const needsPick = page?.step === 4 && !(pick && decision);
+  const next = index < FOUR_STEPS_PAGES.length - 1 ? FOUR_STEPS_PAGES[index + 1] : null;
+  const needsPick = page.step === 4 && !(pick && decision);
 
   const tabs = (
-    <nav className={page ? 'fs-tabs' : 'fs-progress'} aria-label="The four steps">
+    <nav className="fs-tabs" aria-label="The four steps">
       {steps.map((step) => {
-        const active = page?.step === step.n;
+        const active = page.step === step.n;
         return (
           <Link
             key={step.n}
             href={pageHref(firstPageOf(step.n).id)}
             aria-current={active ? 'step' : undefined}
-            className={`${step.done ? 'done' : ''} ${active || (!page && step.n === current) ? 'current' : ''}`}
+            className={`${step.done ? 'done' : ''} ${active ? 'current' : ''}`}
           >
             <span className="fs-progress-dot">{step.done ? <Check size={16} strokeWidth={3} /> : step.n}</span>
             <span className="fs-progress-text">
@@ -351,46 +351,6 @@ export function FourSteps({ page: pageId }: { page: string }) {
     </nav>
   );
 
-  if (!page) {
-    return (
-      <div className="fs">
-        <div className="fs-head">
-          <h1 className="fs-title">Sean&apos;s 4 basic steps</h1>
-          <p>
-            Know why you are buying, find out your loan eligibility, view {VIEWING_GOAL} properties, then decide. One
-            page at a time, like a notebook: fill it in as you go and come back as you view more. It stays in this
-            browser and nothing is sent anywhere.
-          </p>
-          <div className="fs-cover-actions">
-            <Link href={pageHref(resume?.id ?? '1')} className="fs-cta">
-              {resume ? `Continue: Step ${resume.step}, ${resume.short}` : 'Start with Step 1'}
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            {resume && resume.id !== '1' && (
-              <Link href={pageHref('1')} className="fs-text-link">
-                Or go to Step 1
-              </Link>
-            )}
-          </div>
-        </div>
-
-        {tabs}
-
-        <div className="fs-foot">
-          <p>
-            From Sean&apos;s videos, mainly Sean&apos;s 4 Basics (2020), 4 Things To Do Before Owning A Property (2017),
-            How To Calculate Your Loan Eligibility (2022) and Asking Sean #035: Make Informed Decisions, and from his
-            Instagram posts on median prices, rental plans and the worst case. Banks set their own DSR limits and margins, so treat these as a first check, not an
-            approval. Everything you enter stays in this browser.
-          </p>
-          <button type="button" className="fs-clear" onClick={clearFourSteps}>
-            Clear my answers
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="fs fs-notebook">
       <div className="fs-book-head">
@@ -399,6 +359,17 @@ export function FourSteps({ page: pageId }: { page: string }) {
         </Link>
         {tabs}
       </div>
+
+      {page.id === '1' && resume && (
+        <Link href={pageHref(resume.id)} className="fs-resume">
+          <span>
+            Welcome back. You were on <strong>Step {resume.step}: {resume.short}</strong>.
+          </span>
+          <span className="fs-resume-go">
+            Continue <ArrowRight size={16} aria-hidden="true" />
+          </span>
+        </Link>
+      )}
 
       <section className="fs-card fs-sheet" aria-labelledby="fs-page-title">
         <div className="fs-step-head">
@@ -410,7 +381,12 @@ export function FourSteps({ page: pageId }: { page: string }) {
             <h1 id="fs-page-title" className="fs-sheet-title">
               {page.step === 4 && page.sub === 1 ? 'Make that informed decision and take that calculated risk.' : page.title}
             </h1>
-            {page.id === '1' && <p>Your reason decides which rules apply.</p>}
+            {page.id === '1' && (
+              <p>
+                Your reason decides which rules apply. Then find out your loan eligibility, view {VIEWING_GOAL}{' '}
+                properties and decide, one page at a time. Everything stays in this browser.
+              </p>
+            )}
             {page.id === '2' && <p>Banks decide on your salary, your existing loans and your age.</p>}
             {page.id === '3' && (
               <p>
@@ -468,8 +444,14 @@ export function FourSteps({ page: pageId }: { page: string }) {
                 className={state.intent === intent.id ? 'on' : ''}
                 onClick={() => update({ intent: intent.id })}
               >
+                <span className="fs-intent-icon" aria-hidden="true">
+                  {intent.id === 'own' ? <Home size={26} /> : <TrendingUp size={26} />}
+                </span>
                 <strong>{intent.title}</strong>
                 <span>{intent.desc}</span>
+                <span className="fs-intent-mark" aria-hidden="true">
+                  {state.intent === intent.id && <Check size={16} strokeWidth={3} />}
+                </span>
               </button>
             ))}
           </div>
@@ -1054,10 +1036,14 @@ export function FourSteps({ page: pageId }: { page: string }) {
       </section>
 
       <nav className="fs-pager" aria-label="Notebook pages">
-        <Link href={prev ? pageHref(prev.id) : '/four-steps'} className="fs-pager-back">
-          <ArrowLeft size={16} aria-hidden="true" />
-          {prev ? 'Back' : 'Cover'}
-        </Link>
+        {prev ? (
+          <Link href={pageHref(prev.id)} className="fs-pager-back">
+            <ArrowLeft size={16} aria-hidden="true" />
+            Back
+          </Link>
+        ) : (
+          <span />
+        )}
         {next && !(needsPick && next.step === 4) ? (
           <Link href={pageHref(next.id)} className="fs-cta">
             Next: {next.short}
@@ -1065,11 +1051,25 @@ export function FourSteps({ page: pageId }: { page: string }) {
           </Link>
         ) : !next ? (
           <Link href="/four-steps" className="fs-cta">
-            Done: back to the cover
+            Done: back to Step 1
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         ) : null}
       </nav>
+
+      {(page.id === '1' || page.id === '4-decide') && (
+        <div className="fs-foot">
+          <p>
+            From Sean&apos;s videos, mainly Sean&apos;s 4 Basics (2020), 4 Things To Do Before Owning A Property (2017),
+            How To Calculate Your Loan Eligibility (2022) and Asking Sean #035: Make Informed Decisions, and from his
+            Instagram posts on median prices, rental plans and the worst case. Banks set their own DSR limits and
+            margins, so treat these as a first check, not an approval. Everything you enter stays in this browser.
+          </p>
+          <button type="button" className="fs-clear" onClick={clearFourSteps}>
+            Clear my answers
+          </button>
+        </div>
+      )}
     </div>
   );
 }

@@ -8218,3 +8218,91 @@ p {
 @media (max-width: 720px) {
   .fs-subnav a.on .fs-subnav-t { display: none; }
 }
+
+/* Step 1: the two reasons, large and easy to tap */
+.fs-intents {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.fs-intents button {
+  position: relative;
+  gap: 10px;
+  min-height: 220px;
+  padding: 28px;
+  border-radius: 20px;
+  border-width: 2px;
+}
+
+.fs-intents strong {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.fs-intents span {
+  font-size: 16px;
+}
+
+.fs-intents .fs-intent-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 8px;
+  border-radius: 16px;
+  background: var(--border-subtle);
+  color: var(--text-main);
+}
+
+.fs-intents button.on .fs-intent-icon {
+  background: var(--accent-terracotta);
+  color: var(--bg-canvas);
+}
+
+.fs-intents .fs-intent-mark {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--border-dark);
+  color: var(--bg-canvas);
+}
+
+.fs-intents button.on .fs-intent-mark {
+  border-color: var(--accent-terracotta);
+  background: var(--accent-terracotta);
+}
+
+.fs-resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 107, 61, 0.35);
+  background: rgba(255, 107, 61, 0.07);
+  color: var(--text-body);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.fs-resume-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+@media (max-width: 720px) {
+  .fs-intents button { min-height: 170px; padding: 22px; }
+  .fs-intents strong { font-size: 26px; }
+}
