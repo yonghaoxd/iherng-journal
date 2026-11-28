@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, type SyntheticEvent } from 'react';
+import { useEffect, useState, type SyntheticEvent } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Check, Eye, EyeOff, Info, Plus, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Eye, EyeOff, Info, Plus, X } from 'lucide-react';
 import { formatMYR } from '@/lib/calculator';
 import { NumericInput } from '@/components/numeric-input';
 import {
@@ -26,6 +26,14 @@ import {
   type Readiness,
   type Viewing,
 } from '@/lib/four-steps-store';
+import {
+  FOUR_STEPS_PAGES,
+  STEP_FOUR_PAGES,
+  findPage,
+  firstPageOf,
+  pageHref,
+  type FourStepsPage,
+} from '@/lib/four-steps-pages';
 
 const rm = (value: number) =>
   (value < 0 ? '−' : '') + formatMYR(Math.abs(Math.round(value))).replace(/^RM\s?/, 'RM ');
@@ -212,11 +220,21 @@ interface Draft {
 
 const EMPTY_DRAFT: Draft = { name: '', price: '', rent: '', channel: 'Subsale' };
 
-/** Sean's four basic steps as a worksheet the reader fills in. Saved in this browser only. */
-export function FourSteps() {
+/**
+ * Sean's four basic steps as a notebook the reader fills in one page at a time.
+ * `page` is a page id from FOUR_STEPS_PAGES, or 'cover' for /four-steps itself.
+ * Saved in this browser only.
+ */
+export function FourSteps({ page: pageId }: { page: string }) {
   const [state, update] = useFourSteps();
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
   const [plansOpen, setPlansOpen] = useState(false);
+  const page: FourStepsPage | null = findPage(pageId) ?? null;
+
+  // Remember the page, so the cover can offer to continue here next time.
+  useEffect(() => {
+    if (page && state.lastPage !== page.id) update({ lastPage: page.id });
+  }, [page, state.lastPage, update]);
 
   const isInvest = state.intent === 'invest';
   const elig = loanEligibility({
@@ -293,6 +311,7 @@ export function FourSteps() {
     },
   ];
   const current = (steps.find((step) => !step.done) ?? steps[3]).n;
+  const resume = findPage(state.lastPage);
 
   const eligRows = [
     { label: 'Net income (80% of your gross)', value: rm(elig.net) },
@@ -305,347 +324,422 @@ export function FourSteps() {
   const numberField = (key: 'income' | 'debts' | 'age') => (value: number | '') =>
     update({ [key]: value === '' ? 0 : value });
 
-  return (
-    <div className="fs">
-      <div className="fs-head">
-        <h1 className="fs-title">Sean&apos;s 4 basic steps</h1>
-        <p>
-          Know why you are buying, find out your loan eligibility, view {VIEWING_GOAL} properties, then decide. Fill it
-          in as you go. It stays in this browser and nothing is sent anywhere.
-        </p>
-      </div>
+  const index = page ? FOUR_STEPS_PAGES.indexOf(page) : -1;
+  const prev = index > 0 ? FOUR_STEPS_PAGES[index - 1] : null;
+  const next = index >= 0 && index < FOUR_STEPS_PAGES.length - 1 ? FOUR_STEPS_PAGES[index + 1] : null;
+  const needsPick = page?.step === 4 && !(pick && decision);
 
-      <nav className="fs-progress" aria-label="Your progress">
-        {steps.map((step) => (
-          <a
+  const tabs = (
+    <nav className={page ? 'fs-tabs' : 'fs-progress'} aria-label="The four steps">
+      {steps.map((step) => {
+        const active = page?.step === step.n;
+        return (
+          <Link
             key={step.n}
-            href={`#step-${step.n}`}
-            className={`${step.done ? 'done' : ''} ${step.n === current ? 'current' : ''}`}
+            href={pageHref(firstPageOf(step.n).id)}
+            aria-current={active ? 'step' : undefined}
+            className={`${step.done ? 'done' : ''} ${active || (!page && step.n === current) ? 'current' : ''}`}
           >
             <span className="fs-progress-dot">{step.done ? <Check size={16} strokeWidth={3} /> : step.n}</span>
             <span className="fs-progress-text">
               <strong>{step.title}</strong>
               <span>{step.status}</span>
             </span>
-          </a>
-        ))}
-      </nav>
+          </Link>
+        );
+      })}
+    </nav>
+  );
 
-      {/* STEP 1 */}
-      <section id="step-1" className="fs-card" aria-labelledby="fs-s1">
-        <div className="fs-step-head">
-          <div>
-            <span className="fs-eyebrow">Step 1</span>
-            <h2 id="fs-s1">Why are you buying?</h2>
+  if (!page) {
+    return (
+      <div className="fs">
+        <div className="fs-head">
+          <h1 className="fs-title">Sean&apos;s 4 basic steps</h1>
+          <p>
+            Know why you are buying, find out your loan eligibility, view {VIEWING_GOAL} properties, then decide. One
+            page at a time, like a notebook: fill it in as you go and come back as you view more. It stays in this
+            browser and nothing is sent anywhere.
+          </p>
+          <div className="fs-cover-actions">
+            <Link href={pageHref(resume?.id ?? '1')} className="fs-cta">
+              {resume ? `Continue: Step ${resume.step}, ${resume.short}` : 'Start with Step 1'}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            {resume && resume.id !== '1' && (
+              <Link href={pageHref('1')} className="fs-text-link">
+                Or go to Step 1
+              </Link>
+            )}
           </div>
-          <span className="fs-step-note">Your reason decides which rules apply.</span>
         </div>
-        <div className="fs-intents" role="radiogroup" aria-label="Why are you buying">
-          {INTENTS.map((intent) => (
-            <button
-              key={intent.id}
-              type="button"
-              role="radio"
-              aria-checked={state.intent === intent.id}
-              className={state.intent === intent.id ? 'on' : ''}
-              onClick={() => update({ intent: intent.id })}
-            >
-              <strong>{intent.title}</strong>
-              <span>{intent.desc}</span>
-            </button>
-          ))}
-        </div>
-      </section>
 
-      {/* STEP 2 */}
-      <section id="step-2" className="fs-card" aria-labelledby="fs-s2">
+        {tabs}
+
+        <div className="fs-foot">
+          <p>
+            From Sean&apos;s videos, mainly Sean&apos;s 4 Basics (2020), 4 Things To Do Before Owning A Property (2017),
+            How To Calculate Your Loan Eligibility (2022) and Asking Sean #035: Make Informed Decisions, and from his
+            Instagram posts on median prices, rental plans and the worst case. Banks set their own DSR limits and margins, so treat these as a first check, not an
+            approval. Everything you enter stays in this browser.
+          </p>
+          <button type="button" className="fs-clear" onClick={clearFourSteps}>
+            Clear my answers
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="fs fs-notebook">
+      <div className="fs-book-head">
+        <Link href="/four-steps" className="fs-book-title">
+          Sean&apos;s 4 basic steps
+        </Link>
+        {tabs}
+      </div>
+
+      <section className="fs-card fs-sheet" aria-labelledby="fs-page-title">
         <div className="fs-step-head">
-          <div>
-            <span className="fs-eyebrow">Step 2</span>
-            <h2 id="fs-s2">Find out your loan eligibility.</h2>
-          </div>
-          <span className="fs-step-note">Banks decide on your salary, your existing loans and your age.</span>
-        </div>
-
-        <div className="fs-fields">
-          <label className="fs-field" htmlFor="fs-income">
-            <span className="fs-label">Gross monthly income</span>
-            <MoneyInput id="fs-income" value={state.income} onChange={numberField('income')} />
-          </label>
-          <label className="fs-field" htmlFor="fs-debts">
-            <span className="fs-label">Existing monthly repayments</span>
-            <MoneyInput id="fs-debts" value={state.debts} onChange={numberField('debts')} />
-            <span className="fs-hint">Car, PTPTN, personal loans, 5% of card balances</span>
-          </label>
-          <label className="fs-field" htmlFor="fs-age">
-            <span className="fs-label">Your age</span>
-            <span className="fs-input">
-              <NumericInput
-                id="fs-age"
-                value={state.age}
-                onChange={(age) => update({ age: age === '' ? 0 : age })}
-                // Banks lend from 18; past 70 there is no tenure left.
-                onBlur={() => update((current) => ({ age: Math.min(70, Math.max(18, current.age)) }))}
-              />
+          <div className="fs-step-intro">
+            <span className="fs-eyebrow">
+              Step {page.step}
+              {page.sub > 0 && ` · ${page.sub} of ${STEP_FOUR_PAGES.length}`}
             </span>
-            <span className="fs-hint">Loans usually end by about age 70</span>
-          </label>
+            <h1 id="fs-page-title" className="fs-sheet-title">
+              {page.step === 4 && page.sub === 1 ? 'Make that informed decision and take that calculated risk.' : page.title}
+            </h1>
+            {page.id === '1' && <p>Your reason decides which rules apply.</p>}
+            {page.id === '2' && <p>Banks decide on your salary, your existing loans and your age.</p>}
+            {page.id === '3' && (
+              <p>
+                &ldquo;Go visit and visit and visit properties.&rdquo; After about {VIEWING_GOAL}, the sales pitches
+                start to sound alike, and you know what you like. Add each one as you go.
+              </p>
+            )}
+            {page.id === '4-pick' && (
+              <p>
+                Step 4 takes five short pages: pick the one, run Sean&apos;s two checks, prepare for the worst, check you
+                can take the risk, then decide by your own standard.
+              </p>
+            )}
+            {page.id === '4-checks' && <p>The price against the median nearby, and the rent against the instalment.</p>}
+            {page.id === '4-worst' && <p>Hope for the best, but be prepared for the worst.</p>}
+            {page.id === '4-risk' && <p>Sean checks these before any purchase.</p>}
+            {page.id === '4-decide' && <p>Your call, made on your own homework, not a sales pitch.</p>}
+          </div>
+          {page.id === '3' && (
+            <div className="fs-count">
+              <span>
+                <strong>{viewedCount}</strong> of {VIEWING_GOAL} viewed
+              </span>
+              <span className="fs-count-bar" aria-hidden="true">
+                <span style={{ width: `${Math.min(100, (viewedCount / VIEWING_GOAL) * 100)}%` }} />
+              </span>
+            </div>
+          )}
         </div>
 
-        <div className="fs-loans">
-          <span className="fs-label">Housing loans you already have</span>
-          <div className="fs-seg" role="radiogroup" aria-label="Housing loans you already have">
-            {[0, 1, 2].map((count) => (
+        {page.step === 4 && (
+          <nav className="fs-subnav" aria-label="Step 4 pages">
+            {STEP_FOUR_PAGES.map((sub) => (
+              <Link
+                key={sub.id}
+                href={pageHref(sub.id)}
+                aria-current={sub.id === page.id ? 'page' : undefined}
+                className={`${sub.id === page.id ? 'on' : ''} ${sub.sub < page.sub ? 'past' : ''}`}
+              >
+                <span className="fs-subnav-n">{sub.sub}</span>
+                <span className="fs-subnav-t">{sub.short}</span>
+              </Link>
+            ))}
+          </nav>
+        )}
+
+        {page.id === '1' && (
+          <div className="fs-intents" role="radiogroup" aria-label="Why are you buying">
+            {INTENTS.map((intent) => (
               <button
-                key={count}
+                key={intent.id}
                 type="button"
                 role="radio"
-                aria-checked={state.housingLoans === count}
-                className={state.housingLoans === count ? 'on' : ''}
-                onClick={() => update({ housingLoans: count })}
+                aria-checked={state.intent === intent.id}
+                className={state.intent === intent.id ? 'on' : ''}
+                onClick={() => update({ intent: intent.id })}
               >
-                {count === 2 ? '2 or more' : count}
+                <strong>{intent.title}</strong>
+                <span>{intent.desc}</span>
               </button>
             ))}
           </div>
-          <span className="fs-hint">
-            {state.housingLoans >= 2
-              ? 'From the third housing loan, banks usually lend 70%.'
-              : 'Your first two housing loans can be up to 90%.'}
-          </span>
-        </div>
-
-        <div className="fs-result" aria-live="polite">
-          <div>
-            <span className="fs-eyebrow">Your loan eligibility</span>
-            <span className="fs-big">{rmk(elig.loan)}</span>
-            <span className="fs-sub">The most a bank is likely to lend you</span>
-          </div>
-          <div>
-            <span className="fs-eyebrow">Look at properties up to</span>
-            <span className="fs-big accent">{rmk(budget)}</span>
-            <span className="fs-sub">At a {Math.round(elig.margin * 100)}% loan. Step 3 uses this range.</span>
-          </div>
-        </div>
-
-        <div>
-          <ul className="fs-rows">
-            {eligRows.map((row) => (
-              <li key={row.label} className={row.strong ? 'strong' : ''}>
-                <span>{row.label}</span>
-                <strong>{row.value}</strong>
-              </li>
-            ))}
-          </ul>
-          <div className="fs-note" role="note">
-            <Info size={18} aria-hidden="true" />
-            <p>
-              <strong>A rough estimate only.</strong> Every bank calculates eligibility its own way: DSR limits, how much
-              of your income counts and the loan multiplier all differ, so a bank may offer you more or less than this.
-              Banks also check your CCRIS, where late payments in the last 12 months can cut the amount or raise your
-              rate. Ask the bank for its own figure before you commit.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* STEP 3 */}
-      <section id="step-3" className="fs-card" aria-labelledby="fs-s3">
-        <div className="fs-step-head end">
-          <div className="fs-step-intro">
-            <span className="fs-eyebrow">Step 3</span>
-            <h2 id="fs-s3">View {VIEWING_GOAL} properties in your range.</h2>
-            <p>
-              &ldquo;Go visit and visit and visit properties.&rdquo; After about {VIEWING_GOAL}, the sales pitches start
-              to sound alike, and you know what you like.
-            </p>
-          </div>
-          <div className="fs-count">
-            <span>
-              <strong>{viewedCount}</strong> of {VIEWING_GOAL} viewed
-            </span>
-            <span className="fs-count-bar" aria-hidden="true">
-              <span style={{ width: `${Math.min(100, (viewedCount / VIEWING_GOAL) * 100)}%` }} />
-            </span>
-          </div>
-        </div>
-
-        <div className="fs-channels">
-          <span>Buying channels seen</span>
-          {CHANNELS.map((channel) => {
-            const count = viewings.filter((viewing) => viewing.channel === channel).length;
-            return (
-              <span key={channel} className={`fs-channel ${count ? 'seen' : ''}`}>
-                {channel} · {count}
-              </span>
-            );
-          })}
-        </div>
-
-        {viewings.length > 0 ? (
-          <div className="fs-table-wrap">
-            <table className="fs-table">
-              <thead>
-                <tr>
-                  <th scope="col">Property</th>
-                  <th scope="col">Price</th>
-                  <th scope="col">Rent / instalment</th>
-                  <th scope="col">In Step 4</th>
-                  <th scope="col">
-                    <span className="sr-only">Remove</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {viewings.map((viewing) => (
-                  <tr key={viewing.id} className={viewing.skip ? 'skipped' : undefined}>
-                    <th scope="row">
-                      <strong>{viewing.name}</strong>
-                      <span>{viewing.channel}</span>
-                    </th>
-                    <td>
-                      <strong>{rm(viewing.price)}</strong>
-                      <span className={viewing.within ? '' : 'warn'}>
-                        {viewing.within ? 'Within your range' : 'Over your range'}
-                      </span>
-                    </td>
-                    <td>
-                      <strong>
-                        {rm(viewing.rent)} / {rm(viewing.instalment)}
-                      </strong>
-                      <span className={viewing.pass ? 'good' : 'warn'}>
-                        {Math.round(viewing.ratio * 100)}% covered · {viewing.pass ? 'passes' : 'fails'}
-                        {isInvest ? ' the full-cover test' : ' the 85% rule'}
-                      </span>
-                    </td>
-                    <td className="center">
-                      <button
-                        type="button"
-                        className={`fs-icon-btn shown ${viewing.skip ? '' : 'on'}`}
-                        aria-pressed={!viewing.skip}
-                        aria-label={`${viewing.skip ? 'Show in Step 4' : 'Hide from Step 4'}: ${viewing.name}`}
-                        title={viewing.skip ? 'Hidden from Step 4' : 'Shown in Step 4'}
-                        onClick={() => setViewing(viewing.id, { skip: !viewing.skip })}
-                      >
-                        {viewing.skip ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
-                      </button>
-                    </td>
-                    <td className="center">
-                      <button
-                        type="button"
-                        className="fs-icon-btn quiet"
-                        aria-label={`Remove ${viewing.name}`}
-                        onClick={() => removeViewing(viewing.id)}
-                      >
-                        <X size={16} aria-hidden="true" />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <p className="fs-empty">No viewings yet. Add each property you visit below.</p>
         )}
 
-        <form className="fs-add" onSubmit={addViewing} aria-labelledby="fs-add-title">
-          <div className="fs-add-head">
-            <span className="fs-add-icon" aria-hidden="true">
-              <Plus size={16} strokeWidth={2.4} />
-            </span>
-            <h3 id="fs-add-title">Add a viewing</h3>
-          </div>
-          <div className="fs-add-fields">
-            <label className="fs-field wide" htmlFor="fs-add-name">
-              <span className="fs-label">Property</span>
-              <span className="fs-input">
-                <input
-                  id="fs-add-name"
-                  type="text"
-                  maxLength={120}
-                  placeholder="e.g. 3-bed condo, Cheras"
-                  value={draft.name}
-                  onChange={(event) => setDraft({ ...draft, name: event.target.value })}
-                />
-              </span>
-            </label>
-            <label className="fs-field" htmlFor="fs-add-price">
-              <span className="fs-label">Price</span>
-              <MoneyInput
-                id="fs-add-price"
-                value={draft.price}
-                onChange={(price) => setDraft({ ...draft, price })}
-                placeholder="350,000"
-              />
-            </label>
-            <label className="fs-field" htmlFor="fs-add-rent">
-              <span className="fs-label">Rent nearby</span>
-              <MoneyInput
-                id="fs-add-rent"
-                value={draft.rent}
-                onChange={(rent) => setDraft({ ...draft, rent })}
-                placeholder="1,400"
-                suffix="/mo"
-              />
-            </label>
-          </div>
-          <div className="fs-add-actions">
-            <div className="fs-pills" role="radiogroup" aria-label="Buying channel">
-              {CHANNELS.map((channel) => (
-                <button
-                  key={channel}
-                  type="button"
-                  role="radio"
-                  aria-checked={draft.channel === channel}
-                  className={draft.channel === channel ? 'on' : ''}
-                  onClick={() => setDraft({ ...draft, channel })}
-                >
-                  {channel}
-                </button>
-              ))}
+        {page.id === '2' && (
+          <>
+            <div className="fs-fields">
+              <label className="fs-field" htmlFor="fs-income">
+                <span className="fs-label">Gross monthly income</span>
+                <MoneyInput id="fs-income" value={state.income} onChange={numberField('income')} />
+              </label>
+              <label className="fs-field" htmlFor="fs-debts">
+                <span className="fs-label">Existing monthly repayments</span>
+                <MoneyInput id="fs-debts" value={state.debts} onChange={numberField('debts')} />
+                <span className="fs-hint">Car, PTPTN, personal loans, 5% of card balances</span>
+              </label>
+              <label className="fs-field" htmlFor="fs-age">
+                <span className="fs-label">Your age</span>
+                <span className="fs-input">
+                  <NumericInput
+                    id="fs-age"
+                    value={state.age}
+                    onChange={(age) => update({ age: age === '' ? 0 : age })}
+                    // Banks lend from 18; past 70 there is no tenure left.
+                    onBlur={() => update((current) => ({ age: Math.min(70, Math.max(18, current.age)) }))}
+                  />
+                </span>
+                <span className="fs-hint">Loans usually end by about age 70</span>
+              </label>
             </div>
-            <button type="submit" className="fs-cta" disabled={!draft.name.trim() || !Number(draft.price)}>
-              Add viewing <ArrowRight size={16} aria-hidden="true" />
-            </button>
-          </div>
-          <div className="fs-add-foot">
-            <span>Rent nearby is what similar units actually rent for on the portals.</span>
-            <Link href="/property-reviews">
-              Not sure what to view? Browse Sean&apos;s reviews <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
-          </div>
-        </form>
-      </section>
 
-      {/* STEP 4 */}
-      <section id="step-4" className="fs-card" aria-labelledby="fs-s4">
-        <div className="fs-step-head">
-          <div className="fs-step-intro">
-            <span className="fs-eyebrow">Step 4</span>
-            <h2 id="fs-s4">Make that informed decision and take that calculated risk.</h2>
-            <p>
-              Pick the one, run Sean&apos;s two checks, and make sure you can live through the worst case. Then decide by
-              your own standard.
-            </p>
-          </div>
-        </div>
+            <div className="fs-loans">
+              <span className="fs-label">Housing loans you already have</span>
+              <div className="fs-seg" role="radiogroup" aria-label="Housing loans you already have">
+                {[0, 1, 2].map((count) => (
+                  <button
+                    key={count}
+                    type="button"
+                    role="radio"
+                    aria-checked={state.housingLoans === count}
+                    className={state.housingLoans === count ? 'on' : ''}
+                    onClick={() => update({ housingLoans: count })}
+                  >
+                    {count === 2 ? '2 or more' : count}
+                  </button>
+                ))}
+              </div>
+              <span className="fs-hint">
+                {state.housingLoans >= 2
+                  ? 'From the third housing loan, banks usually lend 70%.'
+                  : 'Your first two housing loans can be up to 90%.'}
+              </span>
+            </div>
 
-        {left > 0 && (
-          <p className="fs-gate">
-            You have viewed {viewedCount} of {VIEWING_GOAL}. Sean would keep looking before committing: {left} more to
-            go.
+            <div className="fs-result" aria-live="polite">
+              <div>
+                <span className="fs-eyebrow">Your loan eligibility</span>
+                <span className="fs-big">{rmk(elig.loan)}</span>
+                <span className="fs-sub">The most a bank is likely to lend you</span>
+              </div>
+              <div>
+                <span className="fs-eyebrow">Look at properties up to</span>
+                <span className="fs-big accent">{rmk(budget)}</span>
+                <span className="fs-sub">At a {Math.round(elig.margin * 100)}% loan. Step 3 uses this range.</span>
+              </div>
+            </div>
+
+            <details className="fs-details">
+              <summary>How this is worked out</summary>
+              <ul className="fs-rows">
+                {eligRows.map((row) => (
+                  <li key={row.label} className={row.strong ? 'strong' : ''}>
+                    <span>{row.label}</span>
+                    <strong>{row.value}</strong>
+                  </li>
+                ))}
+              </ul>
+            </details>
+            <div className="fs-note" role="note">
+              <Info size={18} aria-hidden="true" />
+              <p>
+                <strong>A rough estimate only.</strong> Every bank calculates eligibility its own way: DSR limits, how much
+                of your income counts and the loan multiplier all differ, so a bank may offer you more or less than this.
+                Banks also check your CCRIS, where late payments in the last 12 months can cut the amount or raise your
+                rate. Ask the bank for its own figure before you commit.
+              </p>
+            </div>
+          </>
+        )}
+
+        {page.id === '3' && (
+          <>
+            <div className="fs-channels">
+              <span>Buying channels seen</span>
+              {CHANNELS.map((channel) => {
+                const count = viewings.filter((viewing) => viewing.channel === channel).length;
+                return (
+                  <span key={channel} className={`fs-channel ${count ? 'seen' : ''}`}>
+                    {channel} · {count}
+                  </span>
+                );
+              })}
+            </div>
+
+            {viewings.length > 0 ? (
+              <div className="fs-table-wrap">
+                <table className="fs-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Property</th>
+                      <th scope="col">Price</th>
+                      <th scope="col">Rent / instalment</th>
+                      <th scope="col">In Step 4</th>
+                      <th scope="col">
+                        <span className="sr-only">Remove</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {viewings.map((viewing) => (
+                      <tr key={viewing.id} className={viewing.skip ? 'skipped' : undefined}>
+                        <th scope="row">
+                          <strong>{viewing.name}</strong>
+                          <span>{viewing.channel}</span>
+                        </th>
+                        <td>
+                          <strong>{rm(viewing.price)}</strong>
+                          <span className={viewing.within ? '' : 'warn'}>
+                            {viewing.within ? 'Within your range' : 'Over your range'}
+                          </span>
+                        </td>
+                        <td>
+                          <strong>
+                            {rm(viewing.rent)} / {rm(viewing.instalment)}
+                          </strong>
+                          <span className={viewing.pass ? 'good' : 'warn'}>
+                            {Math.round(viewing.ratio * 100)}% covered · {viewing.pass ? 'passes' : 'fails'}
+                            {isInvest ? ' the full-cover test' : ' the 85% rule'}
+                          </span>
+                        </td>
+                        <td className="center">
+                          <button
+                            type="button"
+                            className={`fs-icon-btn shown ${viewing.skip ? '' : 'on'}`}
+                            aria-pressed={!viewing.skip}
+                            aria-label={`${viewing.skip ? 'Show in Step 4' : 'Hide from Step 4'}: ${viewing.name}`}
+                            title={viewing.skip ? 'Hidden from Step 4' : 'Shown in Step 4'}
+                            onClick={() => setViewing(viewing.id, { skip: !viewing.skip })}
+                          >
+                            {viewing.skip ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
+                          </button>
+                        </td>
+                        <td className="center">
+                          <button
+                            type="button"
+                            className="fs-icon-btn quiet"
+                            aria-label={`Remove ${viewing.name}`}
+                            onClick={() => removeViewing(viewing.id)}
+                          >
+                            <X size={16} aria-hidden="true" />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="fs-empty">No viewings yet. Add each property you visit below.</p>
+            )}
+
+            <form className="fs-add" onSubmit={addViewing} aria-labelledby="fs-add-title">
+              <div className="fs-add-head">
+                <span className="fs-add-icon" aria-hidden="true">
+                  <Plus size={16} strokeWidth={2.4} />
+                </span>
+                <h3 id="fs-add-title">Add a viewing</h3>
+              </div>
+              <div className="fs-add-fields">
+                <label className="fs-field wide" htmlFor="fs-add-name">
+                  <span className="fs-label">Property</span>
+                  <span className="fs-input">
+                    <input
+                      id="fs-add-name"
+                      type="text"
+                      maxLength={120}
+                      placeholder="e.g. 3-bed condo, Cheras"
+                      value={draft.name}
+                      onChange={(event) => setDraft({ ...draft, name: event.target.value })}
+                    />
+                  </span>
+                </label>
+                <label className="fs-field" htmlFor="fs-add-price">
+                  <span className="fs-label">Price</span>
+                  <MoneyInput
+                    id="fs-add-price"
+                    value={draft.price}
+                    onChange={(price) => setDraft({ ...draft, price })}
+                    placeholder="350,000"
+                  />
+                </label>
+                <label className="fs-field" htmlFor="fs-add-rent">
+                  <span className="fs-label">Rent nearby</span>
+                  <MoneyInput
+                    id="fs-add-rent"
+                    value={draft.rent}
+                    onChange={(rent) => setDraft({ ...draft, rent })}
+                    placeholder="1,400"
+                    suffix="/mo"
+                  />
+                </label>
+              </div>
+              <div className="fs-add-actions">
+                <div className="fs-pills" role="radiogroup" aria-label="Buying channel">
+                  {CHANNELS.map((channel) => (
+                    <button
+                      key={channel}
+                      type="button"
+                      role="radio"
+                      aria-checked={draft.channel === channel}
+                      className={draft.channel === channel ? 'on' : ''}
+                      onClick={() => setDraft({ ...draft, channel })}
+                    >
+                      {channel}
+                    </button>
+                  ))}
+                </div>
+                <button type="submit" className="fs-cta" disabled={!draft.name.trim() || !Number(draft.price)}>
+                  Add viewing <ArrowRight size={16} aria-hidden="true" />
+                </button>
+              </div>
+              <div className="fs-add-foot">
+                <span>Rent nearby is what similar units actually rent for on the portals.</span>
+                <Link href="/property-reviews">
+                  Not sure what to view? Browse Sean&apos;s reviews <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </form>
+            {left > 0 && viewedCount > 0 && (
+              <p className="fs-hint fs-later">
+                You can move on to Step 4 now and come back here as you view more. Sean would view {left} more before
+                committing.
+              </p>
+            )}
+          </>
+        )}
+
+        {needsPick && (
+          <p className="fs-empty">
+            {viewings.length
+              ? 'Every property is hidden. '
+              : 'Add the properties you view in Step 3, then pick the one here. '}
+            <Link href={pageHref('3')}>{viewings.length ? 'Show one in Step 3' : 'Go to Step 3'}</Link>
           </p>
         )}
 
-        {pick && decision ? (
+        {page.id === '4-pick' && pick && decision && (
           <>
-            {/* 1. The one */}
+            {left > 0 && (
+              <p className="fs-gate">
+                You have viewed {viewedCount} of {VIEWING_GOAL}. Sean would keep looking before committing: {left} more
+                to go.
+              </p>
+            )}
             <div className="fs-block">
               <div className="fs-block-head">
-                <h3>1. Pick the one</h3>
+                <h2 className="fs-h3">From the properties you viewed in Step 3</h2>
                 <span>
-                  From the properties you viewed in Step 3 · buying for <strong>{isInvest ? 'investment' : 'own stay'}</strong>
+                  Buying for <strong>{isInvest ? 'investment' : 'own stay'}</strong>
                 </span>
               </div>
               <div className="fs-picks" role="radiogroup" aria-label="The property you are deciding on">
@@ -674,308 +768,308 @@ export function FourSteps() {
                   <span>Cash to get the keys</span>
                   <strong>{rm(pick.upfront)}</strong>
                 </div>
-                <label className="fs-field" htmlFor="fs-median">
-                  <span className="fs-hint">Median price nearby</span>
-                  <MoneyInput
-                    id="fs-median"
-                    value={pick.median ?? ''}
-                    onChange={(value) => setViewing(pick.id, { median: value === '' || value === 0 ? null : value })}
-                    placeholder="From transacted prices"
-                    small
-                  />
-                </label>
-                <label className="fs-field" htmlFor="fs-maint">
-                  <span className="fs-hint">Maintenance and sinking fund</span>
-                  <MoneyInput
-                    id="fs-maint"
-                    value={pick.maint || ''}
-                    onChange={(value) => setViewing(pick.id, { maint: value === '' ? 0 : value })}
-                    placeholder="0"
-                    suffix="/mo"
-                    small
-                  />
-                </label>
               </div>
             </div>
+          </>
+        )}
 
-            {/* 2. Sean's two checks */}
-            <div className="fs-block">
-              <div className="fs-block-head">
-                <h3>2. Sean&apos;s two checks</h3>
-                <span className={decision.passed === 2 ? 'good' : decision.unknownPrice ? '' : 'warn'}>
-                  {decision.passed === 2
-                    ? 'Passes both checks'
-                    : decision.unknownPrice
-                      ? 'Add the median price to finish the checks'
-                      : decision.passed === 1
-                        ? 'Passes 1 of 2: look again before you decide'
-                        : 'Fails both checks'}
+        {page.id === '4-checks' && pick && decision && (
+          <div className="fs-block">
+            <div className="fs-block-head">
+              <h2 className="fs-h3">{pick.name}</h2>
+              <span className={decision.passed === 2 ? 'good' : decision.unknownPrice ? '' : 'warn'}>
+                {decision.passed === 2
+                  ? 'Passes both checks'
+                  : decision.unknownPrice
+                    ? 'Add the median price to finish the checks'
+                    : decision.passed === 1
+                      ? 'Passes 1 of 2: look again before you decide'
+                      : 'Fails both checks'}
+              </span>
+            </div>
+            <div className="fs-pick-facts">
+              <label className="fs-field" htmlFor="fs-median">
+                <span className="fs-hint">Median price nearby</span>
+                <MoneyInput
+                  id="fs-median"
+                  value={pick.median ?? ''}
+                  onChange={(value) => setViewing(pick.id, { median: value === '' || value === 0 ? null : value })}
+                  placeholder="From transacted prices"
+                  small
+                />
+              </label>
+              <label className="fs-field" htmlFor="fs-maint">
+                <span className="fs-hint">Maintenance and sinking fund</span>
+                <MoneyInput
+                  id="fs-maint"
+                  value={pick.maint || ''}
+                  onChange={(value) => setViewing(pick.id, { maint: value === '' ? 0 : value })}
+                  placeholder="0"
+                  suffix="/mo"
+                  small
+                />
+              </label>
+            </div>
+            <div className="fs-two">
+              {decision.checks.map((check) => (
+                <article key={check.title} className={`fs-two-card ${check.state}`}>
+                  <div className="fs-two-top">
+                    <span>{check.title}</span>
+                    <span className="fs-two-mark" aria-hidden="true">
+                      {check.state === 'ok' ? '✓' : check.state === 'warn' ? '!' : '?'}
+                    </span>
+                  </div>
+                  <strong className="fs-two-big">{check.headline}</strong>
+                  <span>{check.compare}</span>
+                  <span className="fs-two-why">{check.why}</span>
+                </article>
+              ))}
+            </div>
+
+            <div className="fs-plans">
+              <div className="fs-plans-head">
+                <span>
+                  <strong>Plan B and C:</strong> other ways the rent could cover it, in case Plan A falls through.
                 </span>
+                <button type="button" aria-expanded={plansOpen} onClick={() => setPlansOpen(!plansOpen)}>
+                  {plansOpen ? 'Hide' : 'Add Plan B and C'}
+                </button>
               </div>
-              <div className="fs-two">
-                {decision.checks.map((check) => (
-                  <article key={check.title} className={`fs-two-card ${check.state}`}>
-                    <div className="fs-two-top">
-                      <span>{check.title}</span>
-                      <span className="fs-two-mark" aria-hidden="true">
-                        {check.state === 'ok' ? '✓' : check.state === 'warn' ? '!' : '?'}
-                      </span>
-                    </div>
-                    <strong className="fs-two-big">{check.headline}</strong>
-                    <span>{check.compare}</span>
-                    <span className="fs-two-why">{check.why}</span>
-                  </article>
-                ))}
-              </div>
-
-              <div className="fs-plans">
-                <div className="fs-plans-head">
-                  <span>
-                    <strong>Plan B and C:</strong> other ways the rent could cover it, in case Plan A falls through.
-                  </span>
-                  <button type="button" aria-expanded={plansOpen} onClick={() => setPlansOpen(!plansOpen)}>
-                    {plansOpen ? 'Hide' : 'Add Plan B and C'}
-                  </button>
-                </div>
-                {plansOpen && (
-                  <>
-                    {(
-                      [
-                        { key: 'room', label: 'Plan B', what: 'Rent out by room', note: 'all rooms together' },
-                        { key: 'stay', label: 'Plan C', what: 'Short-term stay', note: 'last resort: it can be banned' },
-                      ] as const
-                    ).map((plan) => {
-                      const rent = pick[plan.key];
-                      const covers = rent > 0 && rent >= decision.rentNeeded;
-                      return (
-                        <div key={plan.key} className="fs-plan-row">
-                          <span className="fs-plan-label">{plan.label}</span>
-                          <span>
-                            {plan.what} <span className="fs-plan-note">({plan.note})</span>
-                          </span>
-                          <MoneyInput
-                            id={`fs-plan-${plan.key}`}
-                            value={rent || ''}
-                            onChange={(value) => setViewing(pick.id, { [plan.key]: value === '' ? 0 : value })}
-                            placeholder="0"
-                            suffix="/mo"
-                            small
-                          />
-                          <span className={`fs-plan-mark ${rent > 0 ? (covers ? 'good' : 'warn') : ''}`}>
-                            {rent > 0 ? (covers ? 'Covers it' : 'Falls short') : '–'}
-                          </span>
-                        </div>
-                      );
-                    })}
-                    <span className={`fs-plans-verdict ${decision.planTone}`}>{decision.planVerdict}</span>
-                  </>
-                )}
-              </div>
+              {plansOpen && (
+                <>
+                  {(
+                    [
+                      { key: 'room', label: 'Plan B', what: 'Rent out by room', note: 'all rooms together' },
+                      { key: 'stay', label: 'Plan C', what: 'Short-term stay', note: 'last resort: it can be banned' },
+                    ] as const
+                  ).map((plan) => {
+                    const rent = pick[plan.key];
+                    const covers = rent > 0 && rent >= decision.rentNeeded;
+                    return (
+                      <div key={plan.key} className="fs-plan-row">
+                        <span className="fs-plan-label">{plan.label}</span>
+                        <span>
+                          {plan.what} <span className="fs-plan-note">({plan.note})</span>
+                        </span>
+                        <MoneyInput
+                          id={`fs-plan-${plan.key}`}
+                          value={rent || ''}
+                          onChange={(value) => setViewing(pick.id, { [plan.key]: value === '' ? 0 : value })}
+                          placeholder="0"
+                          suffix="/mo"
+                          small
+                        />
+                        <span className={`fs-plan-mark ${rent > 0 ? (covers ? 'good' : 'warn') : ''}`}>
+                          {rent > 0 ? (covers ? 'Covers it' : 'Falls short') : '–'}
+                        </span>
+                      </div>
+                    );
+                  })}
+                  <span className={`fs-plans-verdict ${decision.planTone}`}>{decision.planVerdict}</span>
+                </>
+              )}
             </div>
+          </div>
+        )}
 
-            {/* 3. The worst case */}
-            <div className="fs-block">
-              <div className="fs-block-head">
-                <h3>3. Prepare for the worst</h3>
-                <span>Hope for the best, but be prepared for the worst</span>
-              </div>
-              <ol className="fs-ladder">
-                {decision.ladder.map((level, index) => (
-                  <li key={level.title} className={level.state}>
-                    <span className="fs-ladder-n">L{index + 1}</span>
-                    <span className="fs-ladder-text">
-                      <strong>{level.title}</strong>
-                      <span>{level.cover}</span>
-                    </span>
-                    <span className="fs-ladder-status">
-                      {level.status}
-                      {level.state !== 'info' && (
-                        <span aria-hidden="true">{level.state === 'ok' ? ' ✓' : ' !'}</span>
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              <div className="fs-worst-inputs">
-                <label className="fs-field" htmlFor="fs-savings">
-                  <span className="fs-hint">Savings you can use</span>
-                  <MoneyInput
-                    id="fs-savings"
-                    value={state.savings}
-                    onChange={(value) => update({ savings: value === '' ? 0 : value })}
-                    small
+        {page.id === '4-worst' && pick && decision && (
+          <div className="fs-block">
+            <ol className="fs-ladder">
+              {decision.ladder.map((level, index) => (
+                <li key={level.title} className={level.state}>
+                  <span className="fs-ladder-n">L{index + 1}</span>
+                  <span className="fs-ladder-text">
+                    <strong>{level.title}</strong>
+                    <span>{level.cover}</span>
+                  </span>
+                  <span className="fs-ladder-status">
+                    {level.status}
+                    {level.state !== 'info' && (
+                      <span aria-hidden="true">{level.state === 'ok' ? ' ✓' : ' !'}</span>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <div className="fs-worst-inputs">
+              <label className="fs-field" htmlFor="fs-savings">
+                <span className="fs-hint">Savings you can use</span>
+                <MoneyInput
+                  id="fs-savings"
+                  value={state.savings}
+                  onChange={(value) => update({ savings: value === '' ? 0 : value })}
+                  small
+                />
+              </label>
+              <label className="fs-field" htmlFor="fs-empty">
+                <span className="fs-hint">{isInvest ? 'Months without a tenant' : 'Months without income'}</span>
+                <span className="fs-input small">
+                  <NumericInput
+                    id="fs-empty"
+                    value={state.emptyMonths}
+                    onChange={(months) => update({ emptyMonths: Math.min(24, months === '' ? 0 : months) })}
                   />
-                </label>
-                <label className="fs-field" htmlFor="fs-empty">
-                  <span className="fs-hint">{isInvest ? 'Months without a tenant' : 'Months without income'}</span>
+                </span>
+              </label>
+              {isInvest && (
+                <label className="fs-field" htmlFor="fs-drop">
+                  <span className="fs-hint">Rent falls by (%)</span>
                   <span className="fs-input small">
                     <NumericInput
-                      id="fs-empty"
-                      value={state.emptyMonths}
-                      onChange={(months) => update({ emptyMonths: Math.min(24, months === '' ? 0 : months) })}
+                      id="fs-drop"
+                      value={state.rentDrop}
+                      onChange={(drop) => update({ rentDrop: Math.min(50, drop === '' ? 0 : drop) })}
                     />
                   </span>
                 </label>
-                {isInvest && (
-                  <label className="fs-field" htmlFor="fs-drop">
-                    <span className="fs-hint">Rent falls by (%)</span>
-                    <span className="fs-input small">
-                      <NumericInput
-                        id="fs-drop"
-                        value={state.rentDrop}
-                        onChange={(drop) => update({ rentDrop: Math.min(50, drop === '' ? 0 : drop) })}
-                      />
-                    </span>
-                  </label>
-                )}
-              </div>
-              <p className="fs-best">
-                <strong>Best case, in one line:</strong> at {PRICE_GROWTH}% a year it would be worth about{' '}
-                {rm(decision.value5)} in 5 years. Sean says prices grew 3–4% a year on average even in the weakest
-                years.
-              </p>
+              )}
             </div>
-
-            {/* 4. Can you take the risk */}
-            <div className="fs-block">
-              <div className="fs-block-head">
-                <h3>4. Can you take the risk?</h3>
-                <span>
-                  {readyCount} of {READINESS.length} · Sean checks these before any purchase
-                </span>
-              </div>
-              <div className={`fs-carry ${decision.carries ? 'ok' : 'warn'}`}>
-                <strong>
-                  <span className="fs-carry-dot" aria-hidden="true">
-                    {decision.carries ? '✓' : '!'}
-                  </span>
-                  {decision.carries ? 'You can carry the worst case on your own' : "You can't carry the worst case yet"}
-                </strong>
-                <span>
-                  {rm(state.savings)} savings − {rm(pick.upfront)} to get the keys
-                  {isInvest ? ` − ${rm(FURNISHING)} to furnish it` : ''} = {rm(decision.left)} left.{' '}
-                  {state.emptyMonths} months {isInvest ? 'without a tenant' : 'without income'} need{' '}
-                  {rm(decision.carryNeed)}, from you, not your partner or family.
-                </span>
-              </div>
-              <div className="fs-checks">
-                {READINESS.map((item) => {
-                  const on = state.readiness[item.id];
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-pressed={on}
-                      className={on ? 'on' : ''}
-                      onClick={() => update({ readiness: { ...state.readiness, [item.id]: !on } })}
-                    >
-                      <span className="fs-box" aria-hidden="true">
-                        {on && <Check size={14} strokeWidth={3} />}
-                      </span>
-                      <span>{item.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="fs-block-head sub">
-                <h4>Your decision, or a sales pitch?</h4>
-                <span>
-                  {pitchCount} of {PITCH.length}
-                </span>
-              </div>
-              <div className="fs-checks">
-                {PITCH.map((item) => {
-                  const on = state.pitch[item.id];
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-pressed={on}
-                      className={on ? 'on' : ''}
-                      onClick={() => update({ pitch: { ...state.pitch, [item.id]: !on } })}
-                    >
-                      <span className="fs-box" aria-hidden="true">
-                        {on && <Check size={14} strokeWidth={3} />}
-                      </span>
-                      <span>{item.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 5. Own standard */}
-            <div className="fs-block">
-              <div className="fs-block-head">
-                <h3>5. Decide by your own standard</h3>
-                <span>Saved only in this browser</span>
-              </div>
-              <ul className="fs-questions">
-                <li>At this price, what else could I get?</li>
-                <li>Why must it be this location?</li>
-                <li>If my career is uncertain, could I keep renting instead?</li>
-              </ul>
-              <div className="fs-why">
-                <label className="fs-field" htmlFor="fs-why">
-                  <span className="fs-label">Why this one</span>
-                  <textarea
-                    id="fs-why"
-                    className="fs-textarea"
-                    maxLength={1000}
-                    placeholder="e.g. In line with the median price, rent covers it two ways, 5 minutes to the MRT."
-                    value={pick.why}
-                    onChange={(event) => setViewing(pick.id, { why: event.target.value })}
-                  />
-                </label>
-                <label className="fs-field" htmlFor="fs-wrong">
-                  <span className="fs-label">What would prove me wrong</span>
-                  <textarea
-                    id="fs-wrong"
-                    className="fs-textarea"
-                    maxLength={1000}
-                    placeholder="e.g. Still empty after 3 months, or rents nearby falling below the instalment."
-                    value={pick.wrong}
-                    onChange={(event) => setViewing(pick.id, { wrong: event.target.value })}
-                  />
-                </label>
-              </div>
-              <p className="fs-best">
-                If you are right, it shows. If you are wrong, you take the loss and learn from it. Either way it was your
-                call, made on your homework.
-              </p>
-            </div>
-          </>
-        ) : (
-          <p className="fs-empty">
-            {viewings.length
-              ? 'Every property is hidden. Show one in Step 3 to pick it here.'
-              : 'Add the properties you view in Step 3, then pick the one here.'}
-          </p>
+            <p className="fs-best">
+              <strong>Best case, in one line:</strong> at {PRICE_GROWTH}% a year it would be worth about{' '}
+              {rm(decision.value5)} in 5 years. Sean says prices grew 3–4% a year on average even in the weakest
+              years.
+            </p>
+          </div>
         )}
 
-        <div className="fs-next">
-          <h3>Decided? Arrange the financing</h3>
-          <ol>
-            <li>
-              Run its exact upfront costs and instalment in the <Link href="/calculator">calculator</Link>.
-            </li>
-            <li>Check your CCRIS report, then ask two or three banks for the loan and compare their rates.</li>
-            <li>Arrange the down payment, including any family help, before you sign the booking form.</li>
-          </ol>
-        </div>
+        {page.id === '4-risk' && pick && decision && (
+          <div className="fs-block">
+            <div className="fs-block-head">
+              <h2 className="fs-h3">Ready for it?</h2>
+              <span>
+                {readyCount} of {READINESS.length}
+              </span>
+            </div>
+            <div className={`fs-carry ${decision.carries ? 'ok' : 'warn'}`}>
+              <strong>
+                <span className="fs-carry-dot" aria-hidden="true">
+                  {decision.carries ? '✓' : '!'}
+                </span>
+                {decision.carries ? 'You can carry the worst case on your own' : "You can't carry the worst case yet"}
+              </strong>
+              <span>
+                {rm(state.savings)} savings − {rm(pick.upfront)} to get the keys
+                {isInvest ? ` − ${rm(FURNISHING)} to furnish it` : ''} = {rm(decision.left)} left.{' '}
+                {state.emptyMonths} months {isInvest ? 'without a tenant' : 'without income'} need{' '}
+                {rm(decision.carryNeed)}, from you, not your partner or family.
+              </span>
+            </div>
+            <div className="fs-checks">
+              {READINESS.map((item) => {
+                const on = state.readiness[item.id];
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={on}
+                    className={on ? 'on' : ''}
+                    onClick={() => update({ readiness: { ...state.readiness, [item.id]: !on } })}
+                  >
+                    <span className="fs-box" aria-hidden="true">
+                      {on && <Check size={14} strokeWidth={3} />}
+                    </span>
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="fs-block-head sub">
+              <h4>Your decision, or a sales pitch?</h4>
+              <span>
+                {pitchCount} of {PITCH.length}
+              </span>
+            </div>
+            <div className="fs-checks">
+              {PITCH.map((item) => {
+                const on = state.pitch[item.id];
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={on}
+                    className={on ? 'on' : ''}
+                    onClick={() => update({ pitch: { ...state.pitch, [item.id]: !on } })}
+                  >
+                    <span className="fs-box" aria-hidden="true">
+                      {on && <Check size={14} strokeWidth={3} />}
+                    </span>
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {page.id === '4-decide' && pick && decision && (
+          <div className="fs-block">
+            <ul className="fs-questions">
+              <li>At this price, what else could I get?</li>
+              <li>Why must it be this location?</li>
+              <li>If my career is uncertain, could I keep renting instead?</li>
+            </ul>
+            <div className="fs-why">
+              <label className="fs-field" htmlFor="fs-why">
+                <span className="fs-label">Why this one</span>
+                <textarea
+                  id="fs-why"
+                  className="fs-textarea"
+                  maxLength={1000}
+                  placeholder="e.g. In line with the median price, rent covers it two ways, 5 minutes to the MRT."
+                  value={pick.why}
+                  onChange={(event) => setViewing(pick.id, { why: event.target.value })}
+                />
+              </label>
+              <label className="fs-field" htmlFor="fs-wrong">
+                <span className="fs-label">What would prove me wrong</span>
+                <textarea
+                  id="fs-wrong"
+                  className="fs-textarea"
+                  maxLength={1000}
+                  placeholder="e.g. Still empty after 3 months, or rents nearby falling below the instalment."
+                  value={pick.wrong}
+                  onChange={(event) => setViewing(pick.id, { wrong: event.target.value })}
+                />
+              </label>
+            </div>
+            <p className="fs-best">
+              If you are right, it shows. If you are wrong, you take the loss and learn from it. Either way it was your
+              call, made on your homework.
+            </p>
+          </div>
+        )}
+
+        {page.id === '4-decide' && (
+          <div className="fs-next">
+            <h3>Decided? Arrange the financing</h3>
+            <ol>
+              <li>
+                Run its exact upfront costs and instalment in the <Link href="/calculator">calculator</Link>.
+              </li>
+              <li>Check your CCRIS report, then ask two or three banks for the loan and compare their rates.</li>
+              <li>Arrange the down payment, including any family help, before you sign the booking form.</li>
+            </ol>
+          </div>
+        )}
       </section>
 
-      <div className="fs-foot">
-        <p>
-          From Sean&apos;s videos, mainly Sean&apos;s 4 Basics (2020), 4 Things To Do Before Owning A Property (2017),
-          How To Calculate Your Loan Eligibility (2022) and Asking Sean #035: Make Informed Decisions, and from his
-          Instagram posts on median prices, rental plans and the worst case. Banks set their own DSR limits and margins, so treat these as a first check, not an
-          approval. Everything you enter stays in this browser.
-        </p>
-        <button type="button" className="fs-clear" onClick={clearFourSteps}>
-          Clear my answers
-        </button>
-      </div>
+      <nav className="fs-pager" aria-label="Notebook pages">
+        <Link href={prev ? pageHref(prev.id) : '/four-steps'} className="fs-pager-back">
+          <ArrowLeft size={16} aria-hidden="true" />
+          {prev ? 'Back' : 'Cover'}
+        </Link>
+        {next && !(needsPick && next.step === 4) ? (
+          <Link href={pageHref(next.id)} className="fs-cta">
+            Next: {next.short}
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        ) : !next ? (
+          <Link href="/four-steps" className="fs-cta">
+            Done: back to the cover
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        ) : null}
+      </nav>
     </div>
   );
 }

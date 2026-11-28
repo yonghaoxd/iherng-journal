@@ -60,6 +60,7 @@ export function JournalNav() {
         {links.map((link) => {
           const active =
             path === link.href ||
+            (link.href === '/four-steps' && path.startsWith('/four-steps/')) ||
             Boolean('also' in link && link.also?.includes(path)) ||
             (Boolean(current) && link.href === `/${current}`);
           const Icon = link.icon;
@@ -97,6 +98,7 @@ export function JournalNav() {
             {links.map((link) => {
               const active =
                 path === link.href ||
+                (link.href === '/four-steps' && path.startsWith('/four-steps/')) ||
                 Boolean('also' in link && link.also?.includes(path)) ||
                 (Boolean(current) && link.href === `/${current}`);
               const Icon = link.icon;

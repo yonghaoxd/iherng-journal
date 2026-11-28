@@ -7988,3 +7988,233 @@ p {
   .fs-count { align-items: flex-start; }
   .fs-cta { width: 100%; justify-content: center; }
 }
+
+/* 4 Steps as a notebook: one page at a time */
+.fs-notebook {
+  gap: 20px;
+}
+
+.fs-book-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fs-book-title {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  text-decoration: none;
+}
+
+.fs-book-title:hover {
+  color: var(--text-main);
+}
+
+.fs-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fs-tabs a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 14px 14px 6px 6px;
+  border: 1px solid var(--border-subtle);
+  border-bottom-width: 3px;
+  background: var(--bg-dark-card);
+  color: var(--text-main);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.fs-tabs a:hover {
+  border-color: var(--border-dark);
+}
+
+.fs-tabs a.current {
+  border-color: rgba(255, 107, 61, 0.45);
+  border-bottom-color: var(--accent-terracotta);
+  background: rgba(255, 107, 61, 0.07);
+}
+
+.fs-tabs .fs-progress-dot {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+}
+
+.fs-tabs a.current .fs-progress-dot {
+  background: var(--accent-terracotta);
+  color: var(--bg-canvas);
+}
+
+.fs-tabs a.done .fs-progress-dot {
+  background: var(--good);
+  color: var(--bg-canvas);
+}
+
+.fs-tabs .fs-progress-text strong {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fs-tabs .fs-progress-text span {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fs-sheet {
+  min-height: 360px;
+}
+
+.fs .fs-sheet-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.15;
+  color: var(--text-main);
+}
+
+.fs .fs-h3 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fs-subnav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fs-subnav a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding-top: 8px;
+  border-top: 3px solid var(--border-subtle);
+  color: var(--text-subtle);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.fs-subnav a.past {
+  border-top-color: rgba(255, 107, 61, 0.4);
+  color: var(--text-muted);
+}
+
+.fs-subnav a.on {
+  border-top-color: var(--accent-terracotta);
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.fs-subnav-n {
+  font-weight: 700;
+}
+
+.fs-subnav-t {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fs-empty a,
+.fs-text-link {
+  color: var(--accent-text);
+}
+
+.fs-text-link {
+  font-size: 14px;
+}
+
+.fs-cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 8px;
+}
+
+.fs-cta {
+  text-decoration: none;
+}
+
+.fs-later {
+  margin: 0;
+}
+
+.fs-pager {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, var(--bg-canvas) 30%);
+}
+
+.fs-pager-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  background: var(--bg-canvas);
+  color: var(--text-muted);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.fs-pager-back:hover {
+  border-color: var(--border-dark);
+  color: var(--text-main);
+}
+
+@media (max-width: 720px) {
+  .fs .fs-sheet-title { font-size: 28px; }
+  .fs-tabs { display: flex; }
+  .fs-tabs a { flex: none; justify-content: center; padding: 8px; }
+  .fs-tabs a .fs-progress-text { display: none; }
+  .fs-tabs a.current { flex: 1; justify-content: flex-start; }
+  .fs-tabs a.current .fs-progress-text { display: flex; }
+  .fs-subnav-t { display: none; }
+  .fs-subnav a.on .fs-subnav-t { display: block; }
+  .fs-pager .fs-cta { width: auto; flex: 1; justify-content: center; }
+}
+
+.fs-details summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-text);
+  margin-bottom: 4px;
+}
+
+.fs-details[open] summary {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 720px) {
+  .fs-subnav a.on .fs-subnav-t { display: none; }
+}

@@ -2,6 +2,7 @@
 
 import { useCallback, useSyncExternalStore } from 'react';
 import { CHANNELS, type Channel, type Intent } from '@/lib/four-steps';
+import { findPage } from '@/lib/four-steps-pages';
 
 /**
  * What the reader fills in on the 4 Steps page. It is personal (income, savings,
@@ -57,6 +58,8 @@ export interface FourStepsState {
   /** Step 4's worst case: months without a tenant (or income), and how far rent falls. */
   emptyMonths: number;
   rentDrop: number;
+  /** The notebook page the reader was last on, so the cover can offer to continue there. */
+  lastPage: string;
 }
 
 export const DEFAULT_STATE: FourStepsState = {
@@ -72,6 +75,7 @@ export const DEFAULT_STATE: FourStepsState = {
   pick: null,
   emptyMonths: 6,
   rentDrop: 10,
+  lastPage: '',
 };
 
 const KEY = 'iherng-four-steps-v1';
@@ -111,6 +115,7 @@ function sanitize(raw: unknown): FourStepsState {
     pick: typeof data.pick === 'number' ? data.pick : null,
     emptyMonths: Math.min(24, Math.round(num(data.emptyMonths, DEFAULT_STATE.emptyMonths))),
     rentDrop: Math.min(50, Math.round(num(data.rentDrop, DEFAULT_STATE.rentDrop))),
+    lastPage: typeof data.lastPage === 'string' && findPage(data.lastPage) ? data.lastPage : '',
     viewings: viewings
       .filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === 'object')
       .map((item, index) => ({
