@@ -1,0 +1,4 @@
+{
+  "_note": "Paid placements shown on the 4 Steps 'What next' page, always labelled Sponsored and kept apart from AIherng's suggestions. Add one object per deal to items: id, developer, project, location, state (as in content/states.json), propertyType (Landed or High-Rise), priceFrom, priceTo (RM, optional), blurb (one or two sentences from the developer), url (the developer's page), start and end (YYYY-MM-DD, inclusive). It shows only between start and end, and only to readers whose Step 2 range covers priceFrom.",
+  "items": []
+}

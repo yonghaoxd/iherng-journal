@@ -293,7 +293,7 @@ function AnswerStart() {
   );
 }
 
-function AnswerView({ answer, nested = false }: { answer: AskAnswer; nested?: boolean }) {
+export function AnswerView({ answer, nested = false }: { answer: AskAnswer; nested?: boolean }) {
   return (
     <article className={`askbot-answer ${nested ? 'nested' : ''}`} aria-live="polite" aria-busy={answer.streaming}>
       <div className="askbot-answer-main">

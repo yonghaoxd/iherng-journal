@@ -34,6 +34,8 @@ import {
   pageHref,
   type FourStepsPage,
 } from '@/lib/four-steps-pages';
+import type { ReviewPick, SponsoredPick } from '@/lib/recommend';
+import { WhatNext } from '@/components/four-steps-next';
 
 const rm = (value: number) =>
   (value < 0 ? '−' : '') + formatMYR(Math.abs(Math.round(value))).replace(/^RM\s?/, 'RM ');
@@ -66,6 +68,8 @@ type LevelState = 'ok' | 'warn' | 'info';
  * nearby, rent against the instalment), his rental plans, the worst-case ladder and
  * whether the reader's own cash can carry it.
  */
+export type Decision = ReturnType<typeof decide>;
+
 function decide(
   pick: Viewing & { upfront: number; instalment: number },
   state: FourStepsState,
@@ -225,7 +229,16 @@ const EMPTY_DRAFT: Draft = { name: '', price: '', rent: '', channel: 'Subsale' }
  * `page` is a page id from FOUR_STEPS_PAGES; /four-steps itself opens on Step 1.
  * Saved in this browser only.
  */
-export function FourSteps({ page: pageId }: { page: string }) {
+export function FourSteps({
+  page: pageId,
+  reviews = [],
+  sponsored = [],
+}: {
+  page: string;
+  /** Reviewed projects with a stated price, for 'What next'. Only passed on that page. */
+  reviews?: ReviewPick[];
+  sponsored?: SponsoredPick[];
+}) {
   const [state, update] = useFourSteps();
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
   const [plansOpen, setPlansOpen] = useState(false);
@@ -327,7 +340,8 @@ export function FourSteps({ page: pageId }: { page: string }) {
   const index = FOUR_STEPS_PAGES.indexOf(page);
   const prev = index > 0 ? FOUR_STEPS_PAGES[index - 1] : null;
   const next = index < FOUR_STEPS_PAGES.length - 1 ? FOUR_STEPS_PAGES[index + 1] : null;
-  const needsPick = page.step === 4 && !(pick && decision);
+  // Step 4's pages work on the property picked; 'What next' works without one.
+  const needsPick = page.step === 4 && page.id !== '4-next' && !(pick && decision);
 
   const tabs = (
     <nav className="fs-tabs" aria-label="The four steps">
@@ -384,7 +398,7 @@ export function FourSteps({ page: pageId }: { page: string }) {
             {page.id === '1' && (
               <p>
                 Your reason decides which rules apply. Then find out your loan eligibility, view {VIEWING_GOAL}{' '}
-                properties and decide, one page at a time. Everything stays in this browser.
+                properties and decide, one page at a time. Your answers stay in this browser.
               </p>
             )}
             {page.id === '2' && <p>Banks decide on your salary, your existing loans and your age.</p>}
@@ -396,14 +410,17 @@ export function FourSteps({ page: pageId }: { page: string }) {
             )}
             {page.id === '4-pick' && (
               <p>
-                Step 4 takes five short pages: pick the one, run Sean&apos;s two checks, prepare for the worst, check you
-                can take the risk, then decide by your own standard.
+                Step 4 takes a few short pages: pick the one, run Sean&apos;s two checks, prepare for the worst, check you
+                can take the risk and decide by your own standard. Then AIherng suggests what to do next.
               </p>
             )}
             {page.id === '4-checks' && <p>The price against the median nearby, and the rent against the instalment.</p>}
             {page.id === '4-worst' && <p>Hope for the best, but be prepared for the worst.</p>}
             {page.id === '4-risk' && <p>Sean checks these before any purchase.</p>}
             {page.id === '4-decide' && <p>Your call, made on your own homework, not a sales pitch.</p>}
+            {page.id === '4-next' && (
+              <p>AIherng&apos;s suggestions for your situation, then projects Sean has reviewed within your range.</p>
+            )}
           </div>
           {page.id === '3' && (
             <div className="fs-count">
@@ -875,7 +892,7 @@ export function FourSteps({ page: pageId }: { page: string }) {
             </ol>
             <div className="fs-worst-inputs">
               <label className="fs-field" htmlFor="fs-savings">
-                <span className="fs-hint">Savings you can use</span>
+                <span className="fs-hint">Cash savings you can use</span>
                 <MoneyInput
                   id="fs-savings"
                   value={state.savings}
@@ -917,6 +934,70 @@ export function FourSteps({ page: pageId }: { page: string }) {
         {page.id === '4-risk' && pick && decision && (
           <div className="fs-block">
             <div className="fs-block-head">
+              <h2 className="fs-h3">Your situation</h2>
+              <span>Used for the checks below and AIherng&apos;s suggestions</span>
+            </div>
+            <div className="fs-situation">
+              <label className="fs-field" htmlFor="fs-sit-age">
+                <span className="fs-hint">Your age</span>
+                <span className="fs-input small">
+                  <NumericInput
+                    id="fs-sit-age"
+                    value={state.age}
+                    onChange={(age) => update({ age: age === '' ? 0 : age })}
+                    onBlur={() => update((current) => ({ age: Math.min(70, Math.max(18, current.age)) }))}
+                  />
+                </span>
+              </label>
+              <div className="fs-field">
+                <span className="fs-hint" id="fs-kids-label">Children</span>
+                <div className="fs-seg small" role="radiogroup" aria-labelledby="fs-kids-label">
+                  {[0, 1, 2, 3].map((count) => (
+                    <button
+                      key={count}
+                      type="button"
+                      role="radio"
+                      aria-checked={Math.min(3, state.kids) === count}
+                      className={Math.min(3, state.kids) === count ? 'on' : ''}
+                      onClick={() => update({ kids: count })}
+                    >
+                      {count === 3 ? '3+' : count}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <label className="fs-field" htmlFor="fs-sit-cash">
+                <span className="fs-hint">Cash savings</span>
+                <MoneyInput
+                  id="fs-sit-cash"
+                  value={state.savings}
+                  onChange={(value) => update({ savings: value === '' ? 0 : value })}
+                  small
+                />
+              </label>
+              <label className="fs-field" htmlFor="fs-sit-stocks">
+                <span className="fs-hint">Stocks</span>
+                <MoneyInput
+                  id="fs-sit-stocks"
+                  value={state.stocks || ''}
+                  onChange={(value) => update({ stocks: value === '' ? 0 : value })}
+                  placeholder="0"
+                  small
+                />
+              </label>
+              <label className="fs-field" htmlFor="fs-sit-funds">
+                <span className="fs-hint">Unit trusts and funds</span>
+                <MoneyInput
+                  id="fs-sit-funds"
+                  value={state.funds || ''}
+                  onChange={(value) => update({ funds: value === '' ? 0 : value })}
+                  placeholder="0"
+                  small
+                />
+              </label>
+            </div>
+
+            <div className="fs-block-head">
               <h2 className="fs-h3">Ready for it?</h2>
               <span>
                 {readyCount} of {READINESS.length}
@@ -934,6 +1015,8 @@ export function FourSteps({ page: pageId }: { page: string }) {
                 {isInvest ? ` − ${rm(FURNISHING)} to furnish it` : ''} = {rm(decision.left)} left.{' '}
                 {state.emptyMonths} months {isInvest ? 'without a tenant' : 'without income'} need{' '}
                 {rm(decision.carryNeed)}, from you, not your partner or family.
+                {state.stocks + state.funds > 0 &&
+                  ` You also have ${rm(state.stocks + state.funds)} in stocks and funds, which you could sell, though they may be down just when you need the cash.`}
               </span>
             </div>
             <div className="fs-checks">
@@ -1021,17 +1104,19 @@ export function FourSteps({ page: pageId }: { page: string }) {
           </div>
         )}
 
-        {page.id === '4-decide' && (
-          <div className="fs-next">
-            <h3>Decided? Arrange the financing</h3>
-            <ol>
-              <li>
-                Run its exact upfront costs and instalment in the <Link href="/calculator">calculator</Link>.
-              </li>
-              <li>Check your CCRIS report, then ask two or three banks for the loan and compare their rates.</li>
-              <li>Arrange the down payment, including any family help, before you sign the booking form.</li>
-            </ol>
-          </div>
+        {page.id === '4-next' && (
+          <WhatNext
+            state={state}
+            elig={elig}
+            pick={pick}
+            decision={decision}
+            isInvest={isInvest}
+            viewedCount={viewedCount}
+            readyCount={readyCount}
+            pitchCount={pitchCount}
+            reviews={reviews}
+            sponsored={sponsored}
+          />
         )}
       </section>
 
@@ -1057,13 +1142,14 @@ export function FourSteps({ page: pageId }: { page: string }) {
         ) : null}
       </nav>
 
-      {(page.id === '1' || page.id === '4-decide') && (
+      {(page.id === '1' || page.id === '4-next') && (
         <div className="fs-foot">
           <p>
             From Sean&apos;s videos, mainly Sean&apos;s 4 Basics (2020), 4 Things To Do Before Owning A Property (2017),
             How To Calculate Your Loan Eligibility (2022) and Asking Sean #035: Make Informed Decisions, and from his
             Instagram posts on median prices, rental plans and the worst case. Banks set their own DSR limits and
-            margins, so treat these as a first check, not an approval. Everything you enter stays in this browser.
+            margins, so treat these as a first check, not an approval. Your answers stay in this browser; they are
+            sent only if you ask AIherng for suggestions on the last page, and are not saved there.
           </p>
           <button type="button" className="fs-clear" onClick={clearFourSteps}>
             Clear my answers

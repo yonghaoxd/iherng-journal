@@ -25,6 +25,7 @@ export const FOUR_STEPS_PAGES: FourStepsPage[] = [
   { id: '4-worst', step: 4, sub: 3, short: 'The worst case', title: 'Prepare for the worst.' },
   { id: '4-risk', step: 4, sub: 4, short: 'Your risk', title: 'Can you take the risk?' },
   { id: '4-decide', step: 4, sub: 5, short: 'Your decision', title: 'Decide by your own standard.' },
+  { id: '4-next', step: 4, sub: 6, short: 'What next', title: 'What to do next.' },
 ];
 
 export const STEP_NAMES: Record<1 | 2 | 3 | 4, string> = {

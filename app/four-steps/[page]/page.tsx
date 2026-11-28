@@ -2,6 +2,7 @@ import { notFound, redirect } from 'next/navigation';
 import { FourSteps } from '@/components/four-steps';
 import { FOUR_STEPS_PAGES, findPage } from '@/lib/four-steps-pages';
 import { SITE_NAME } from '@/lib/seo';
+import { reviewPicks, sponsoredPicks } from '@/lib/recommend';
 
 /** One page of the 4 Steps notebook. Step 1 is /four-steps itself, the indexed page. */
 export function generateStaticParams() {
@@ -28,7 +29,11 @@ export default async function FourStepsNotebookPage({ params }: { params: Promis
   if (!findPage(id)) notFound();
   return (
     <main id="main" className="fs-page">
-      <FourSteps page={id} />
+      {id === '4-next' ? (
+        <FourSteps page={id} reviews={reviewPicks()} sponsored={sponsoredPicks()} />
+      ) : (
+        <FourSteps page={id} />
+      )}
     </main>
   );
 }

@@ -49,7 +49,13 @@ export interface FourStepsState {
   debts: number;
   age: number;
   housingLoans: number;
+  /** Cash savings: what the worst case is paid from. */
   savings: number;
+  /** Other savings the reader could sell, though they may be down when needed. */
+  stocks: number;
+  funds: number;
+  /** Number of children, for AIherng's suggestions. */
+  kids: number;
   readiness: Readiness;
   pitch: PitchChecks;
   viewings: Viewing[];
@@ -69,6 +75,9 @@ export const DEFAULT_STATE: FourStepsState = {
   age: 28,
   housingLoans: 0,
   savings: 80_000,
+  stocks: 0,
+  funds: 0,
+  kids: 0,
   readiness: { fund: false, insurance: false, career: false, partner: false },
   pitch: { ownNumbers: false, grossOrNett: false, notGrr: false },
   viewings: [],
@@ -101,6 +110,9 @@ function sanitize(raw: unknown): FourStepsState {
     age: num(data.age, DEFAULT_STATE.age),
     housingLoans: Math.min(2, Math.round(num(data.housingLoans, 0))),
     savings: num(data.savings, DEFAULT_STATE.savings),
+    stocks: num(data.stocks, 0),
+    funds: num(data.funds, 0),
+    kids: Math.min(10, Math.round(num(data.kids, 0))),
     readiness: {
       fund: readiness.fund === true,
       insurance: readiness.insurance === true,
