@@ -1,4 +1,4 @@
-import { FourSteps } from '@/components/four-steps';
+import { FourStepsCover } from '@/components/four-steps-cover';
 import { JsonLd } from '@/components/json-ld';
 import {
   DEFAULT_OG_IMAGE,
@@ -59,7 +59,7 @@ export default function FourStepsPage() {
           { name: TITLE, path: '/four-steps' },
         ])}
       />
-      <FourSteps page="1" />
+      <FourStepsCover />
     </main>
   );
 }

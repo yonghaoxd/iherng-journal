@@ -8622,57 +8622,299 @@ p {
   .fs-stamp { top: 18px; right: 14px; font-size: 11px; }
 }
 
-/* Turning the page: forward lifts the old page away over the left edge,
-   back lays the earlier page down from the left. */
+/* Turning the page. Forward: the old page lifts at its right edge, curls over the
+   spine and falls away, casting a soft shadow on the page underneath. Back: the
+   earlier page swings down from the spine and settles. */
+.fs-notebook .fs-sheet {
+  isolation: isolate;
+}
+
 .fs-leaf {
   position: absolute;
   inset: -1px;
   z-index: 5;
   border-radius: 14px;
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(to left, rgba(0, 0, 0, 0.08), transparent 30%),
-    repeating-linear-gradient(to bottom, transparent 0, transparent 35px, var(--paper-rule) 35px, var(--paper-rule) 36px);
-  background-position: 0 0, 0 20px;
   border: 1px solid #E6E1D6;
-  transform-origin: left center;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    var(--paper-rule) 35px,
+    var(--paper-rule) 36px
+  );
+  background-position: 0 20px;
+  transform-origin: 0 50%;
   backface-visibility: hidden;
+  will-change: transform;
   pointer-events: none;
-  animation: fs-turn-away 0.6s cubic-bezier(0.45, 0.05, 0.4, 1) forwards;
+  animation: fs-leaf-turn 0.85s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
 }
 
-@keyframes fs-turn-away {
+/* Light falling across the lifting page */
+.fs-leaf::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0) 45%, rgba(255, 255, 255, 0.25) 100%);
+  opacity: 0;
+  animation: fs-leaf-light 0.85s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+}
+
+/* The shadow the turning page casts on the new one */
+.fs-leaf::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: translateZ(-1px);
+}
+
+@keyframes fs-leaf-turn {
   0% {
-    transform: perspective(2400px) rotateY(0deg);
+    transform: perspective(3200px) rotateY(0deg) skewY(0deg);
     box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    opacity: 1;
   }
-  60% {
-    box-shadow: 20px 10px 40px rgba(0, 0, 0, 0.25);
+  35% {
+    transform: perspective(3200px) rotateY(-38deg) skewY(-1.2deg);
+    box-shadow: 24px 18px 40px rgba(0, 0, 0, 0.18);
+  }
+  70% {
+    transform: perspective(3200px) rotateY(-88deg) skewY(-0.6deg);
+    box-shadow: 8px 10px 24px rgba(0, 0, 0, 0.1);
+    opacity: 1;
   }
   100% {
-    transform: perspective(2400px) rotateY(-100deg);
+    transform: perspective(3200px) rotateY(-118deg) skewY(0deg);
     box-shadow: 0 0 0 rgba(0, 0, 0, 0);
-    opacity: 0.6;
+    opacity: 0;
   }
+}
+
+@keyframes fs-leaf-light {
+  0% { opacity: 0; }
+  45% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+/* A shadow on the page underneath, fading as the leaf clears it */
+.fs-notebook .fs-sheet.fs-turning-forward::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 14px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+  animation: fs-under-shadow 0.85s ease-out forwards;
+}
+
+@keyframes fs-under-shadow {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 .fs-notebook .fs-sheet.fs-turn-in {
-  transform-origin: left center;
-  animation: fs-turn-in 0.6s cubic-bezier(0.25, 0.6, 0.35, 1);
+  transform-origin: 0 50%;
+  will-change: transform;
+  animation: fs-turn-in 0.8s cubic-bezier(0.2, 0.7, 0.25, 1);
 }
 
 @keyframes fs-turn-in {
-  from {
-    transform: perspective(2400px) rotateY(-100deg);
-    opacity: 0.4;
+  0% {
+    transform: perspective(3200px) rotateY(-95deg) skewY(-0.8deg);
+    box-shadow: 30px 20px 50px rgba(0, 0, 0, 0.2);
+    opacity: 0.3;
   }
-  to {
-    transform: perspective(2400px) rotateY(0deg);
+  60% {
+    transform: perspective(3200px) rotateY(-12deg) skewY(-0.2deg);
     opacity: 1;
+  }
+  100% {
+    transform: perspective(3200px) rotateY(0deg) skewY(0deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fs-leaf { display: none; }
+  .fs-leaf,
+  .fs-notebook .fs-sheet.fs-turning-forward::after { display: none; }
   .fs-notebook .fs-sheet.fs-turn-in { animation: none; }
+}
+
+/* ============================================================
+   The cover: a closed diary in brown leather with a stitched border,
+   an elastic band and a handwritten gold title. Tap to open.
+   ============================================================ */
+.fs-cover-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 24px 0 40px;
+}
+
+.fs-cover {
+  --leather: #5B3720;
+  --leather-dark: #3E2414;
+  --gold: #E3C58C;
+  position: relative;
+  display: block;
+  width: min(380px, 80vw);
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 1800px;
+  transition: transform 0.35s ease;
+}
+
+.fs-cover:hover:not(.opening) {
+  transform: translateY(-4px) rotate(-0.6deg);
+}
+
+.fs-cover:focus-visible {
+  outline: 3px solid var(--accent-terracotta);
+  outline-offset: 8px;
+  border-radius: 12px;
+}
+
+/* The page block, seen at the edge and once the cover swings open */
+.fs-cover-pages {
+  position: absolute;
+  inset: 6px -7px 6px 6px;
+  border-radius: 4px 12px 12px 4px;
+  background:
+    repeating-linear-gradient(to right, transparent 0 2px, rgba(120, 100, 70, 0.12) 2px 3px) right / 9px 100% no-repeat,
+    repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgba(40, 52, 80, 0.08) 27px, rgba(40, 52, 80, 0.08) 28px) 0 30px,
+    #FBF8EF;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.fs-cover-front {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.55, 0.05, 0.2, 1);
+}
+
+.fs-cover.opening .fs-cover-front {
+  transform: rotateY(-165deg);
+}
+
+.fs-cover-face,
+.fs-cover-inside {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px 14px 14px 6px;
+  backface-visibility: hidden;
+}
+
+.fs-cover-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 58px 0 56px;
+  background:
+    radial-gradient(120% 80% at 30% 15%, rgba(255, 235, 200, 0.12), transparent 55%),
+    radial-gradient(90% 70% at 85% 100%, rgba(0, 0, 0, 0.35), transparent 60%),
+    repeating-radial-gradient(circle at 30% 40%, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(150deg, var(--leather), var(--leather-dark));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 0 40px rgba(0, 0, 0, 0.35);
+}
+
+/* The spine on the left */
+.fs-cover-face::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 26px;
+  border-radius: 6px 0 0 6px;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.15) 60%, rgba(255, 230, 190, 0.12) 85%, rgba(0, 0, 0, 0.25));
+}
+
+.fs-cover-stitch {
+  position: absolute;
+  inset: 16px 16px 16px 40px;
+  border: 1.5px dashed rgba(227, 197, 140, 0.5);
+  border-radius: 4px 10px 10px 4px;
+}
+
+.fs-cover-title {
+  position: relative;
+  font-family: 'Great Vibes', 'Snell Roundhand', 'Apple Chancery', cursive;
+  font-size: clamp(42px, 11vw, 56px);
+  line-height: 1.05;
+  text-align: center;
+  color: var(--gold);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 -1px 0 rgba(255, 240, 210, 0.15);
+}
+
+.fs-cover-rule {
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: 0.7;
+}
+
+.fs-cover-sub {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(227, 197, 140, 0.85);
+}
+
+.fs-cover-mark {
+  position: absolute;
+  bottom: 34px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(227, 197, 140, 0.55);
+}
+
+/* Inside of the cover, seen as it swings open */
+.fs-cover-inside {
+  transform: rotateY(180deg);
+  background: linear-gradient(to left, #3A2415, #4A2E1B);
+  box-shadow: inset 0 0 0 10px #F3EAD6;
+}
+
+/* The elastic band, slipped off as the book opens */
+.fs-cover-band {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  right: 30px;
+  width: 13px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #1E120A, #3A2416 45%, #1E120A);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 2px 0 6px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+.fs-cover.opening .fs-cover-band {
+  opacity: 0;
+  transform: translateX(14px);
+}
+
+.fs-cover-hint {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-cover-front,
+  .fs-cover { transition: none; }
 }

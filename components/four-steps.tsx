@@ -230,6 +230,11 @@ const EMPTY_DRAFT: Draft = { name: '', price: '', rent: '', channel: 'Subsale' }
  */
 let lastPageIndex: number | null = null;
 
+/** The cover opens the book onto Step 1 itself, so that page should not turn again. */
+export function resetPageTurn() {
+  lastPageIndex = null;
+}
+
 /**
  * Sean's four basic steps as a notebook the reader fills in one page at a time.
  * `page` is a page id from FOUR_STEPS_PAGES; /four-steps itself opens on Step 1.
@@ -400,7 +405,7 @@ export function FourSteps({
 
 
       <section
-        className={`fs-card fs-sheet ${flip?.dir === 'back' ? 'fs-turn-in' : ''}`}
+        className={`fs-card fs-sheet ${flip?.dir === 'back' ? 'fs-turn-in' : flip?.dir === 'forward' ? 'fs-turning-forward' : ''}`}
         aria-labelledby="fs-page-title"
         onAnimationEnd={(event) => {
           const target = event.target as HTMLElement;
@@ -1156,7 +1161,10 @@ export function FourSteps({
             Back
           </Link>
         ) : (
-          <span />
+          <Link href="/four-steps" className="fs-pager-back">
+            <ArrowLeft size={16} aria-hidden="true" />
+            Cover
+          </Link>
         )}
         {next && !(needsPick && next.step === 4) ? (
           <Link href={pageHref(next.id)} className="fs-cta">
@@ -1165,7 +1173,7 @@ export function FourSteps({
           </Link>
         ) : !next ? (
           <Link href="/four-steps" className="fs-cta">
-            Done: back to Step 1
+            Done: close the book
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         ) : null}

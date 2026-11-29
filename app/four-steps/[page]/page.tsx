@@ -1,12 +1,12 @@
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { FourSteps } from '@/components/four-steps';
 import { FOUR_STEPS_PAGES, findPage } from '@/lib/four-steps-pages';
 import { SITE_NAME } from '@/lib/seo';
 import { reviewPicks, sponsoredPicks } from '@/lib/recommend';
 
-/** One page of the 4 Steps notebook. Step 1 is /four-steps itself, the indexed page. */
+/** One page of the 4 Steps notebook. The cover at /four-steps is the indexed page. */
 export function generateStaticParams() {
-  return FOUR_STEPS_PAGES.filter((page) => page.id !== '1').map((page) => ({ page: page.id }));
+  return FOUR_STEPS_PAGES.map((page) => ({ page: page.id }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ page: string }> }) {
@@ -25,7 +25,6 @@ export async function generateMetadata({ params }: { params: Promise<{ page: str
 
 export default async function FourStepsNotebookPage({ params }: { params: Promise<{ page: string }> }) {
   const { page: id } = await params;
-  if (id === '1') redirect('/four-steps');
   if (!findPage(id)) notFound();
   return (
     <main id="main" className="fs-page">
