@@ -333,6 +333,22 @@ export function FourSteps({
   const index = FOUR_STEPS_PAGES.indexOf(page);
   const prev = index > 0 ? FOUR_STEPS_PAGES[index - 1] : null;
   const next = index < FOUR_STEPS_PAGES.length - 1 ? FOUR_STEPS_PAGES[index + 1] : null;
+  // The teacher's red-pen remark in the corner of the page, once the homework on it is done.
+  const stamp: { text: string; tone: 'good' | 'warn' } | null =
+    page.id === '1'
+      ? { text: 'Good start!', tone: 'good' }
+      : page.id === '2' && elig.loan > 0
+        ? { text: 'Checked ✓', tone: 'good' }
+        : page.id === '3' && viewedCount >= VIEWING_GOAL
+          ? { text: 'Well done!', tone: 'good' }
+          : page.id === '4-checks' && decision && !decision.unknownPrice
+            ? decision.passed === 2
+              ? { text: 'Well done!', tone: 'good' }
+              : { text: 'Look again', tone: 'warn' }
+            : page.id === '4-risk' && decision?.carries && readyCount === READINESS.length
+              ? { text: 'Ready!', tone: 'good' }
+              : null;
+
   // Step 4's pages work on the property picked; 'What next' works without one.
   const needsPick = page.step === 4 && page.id !== '4-next' && !(pick && decision);
 
@@ -345,7 +361,7 @@ export function FourSteps({
             key={step.n}
             href={pageHref(firstPageOf(step.n).id)}
             aria-current={active ? 'step' : undefined}
-            className={`${step.done ? 'done' : ''} ${active ? 'current' : ''}`}
+            className={`fs-tab-${step.n} ${step.done ? 'done' : ''} ${active ? 'current' : ''}`}
           >
             <span className="fs-progress-dot">{step.done ? <Check size={16} strokeWidth={3} /> : step.n}</span>
             <span className="fs-progress-text">
@@ -369,6 +385,19 @@ export function FourSteps({
 
 
       <section className="fs-card fs-sheet" aria-labelledby="fs-page-title">
+        <div className="fs-sheet-namebox" aria-hidden="true">
+          <span>
+            Name <i />
+          </span>
+          <span>
+            Class <i>4 Steps</i>
+          </span>
+        </div>
+        {stamp && (
+          <span className={`fs-stamp ${stamp.tone}`} aria-label={`Teacher's note: ${stamp.text}`}>
+            {stamp.text}
+          </span>
+        )}
         <div className="fs-step-head">
           <div className="fs-step-intro">
             <span className="fs-eyebrow">
@@ -376,7 +405,9 @@ export function FourSteps({
               {page.sub > 0 && ` · ${page.sub} of ${STEP_FOUR_PAGES.length}`}
             </span>
             <h1 id="fs-page-title" className="fs-sheet-title">
-              {page.step === 4 && page.sub === 1 ? 'Make that informed decision and take that calculated risk.' : page.title}
+              <span className="fs-hl">
+                {page.step === 4 && page.sub === 1 ? 'Make that informed decision and take that calculated risk.' : page.title}
+              </span>
             </h1>
             {page.id === '1' && (
               <p>
