@@ -13,6 +13,9 @@ export function JournalNav() {
   const current = pageArticles.find((a) => path === `/articles/${a.slug}`)?.series;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [drawerTop, setDrawerTop] = useState(0);
+  // The tab bar is portalled into <body>, which only exists once the page is in the browser.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   // The page behind the open menu stays put, so the sticky header cannot drift away from it.
   useEffect(() => {
@@ -40,6 +43,12 @@ export function JournalNav() {
   };
   const countFor = (series: string) =>
     String(pageArticles.filter((article) => article.series === series).length).padStart(2, '0');
+
+  const isActive = (link: { href: string; also?: string[] }) =>
+    path === link.href ||
+    (link.href === '/four-steps' && path.startsWith('/four-steps/')) ||
+    Boolean(link.also?.includes(path)) ||
+    (Boolean(current) && link.href === `/${current}`);
 
   // AIherng is the home page; /ask is the same chat with the public question feed.
   const links = [
@@ -88,6 +97,35 @@ export function JournalNav() {
       >
         {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
       </button>
+
+      {/* Phones and tablets: the four sections as a tab bar along the bottom, so AIherng
+          is always one tap away instead of hidden in the menu. Portalled for the same
+          reason as the drawer below. */}
+      {mounted &&
+        createPortal(
+          <nav className="mobile-tabbar" aria-label="Sections">
+            {links.map((link) => {
+              const active = isActive(link);
+              const Icon = link.icon;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`mobile-tab ${active ? 'active' : ''} ${link.href === '/' ? 'ai' : ''}`}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  <span className="mobile-tab-icon">
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
+                  <span className="mobile-tab-label">
+                    {link.href === '/' ? <AIherngName /> : link.href === '/property-reviews' ? 'Reviews' : link.title}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>,
+          document.body,
+        )}
 
       {/* Rendered into <body>: inside the header, whose backdrop-filter makes it the
           containing block for fixed children, the drawer was only as tall as the header

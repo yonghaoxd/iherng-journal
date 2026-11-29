@@ -8918,3 +8918,87 @@ p {
   .fs-cover-front,
   .fs-cover { transition: none; }
 }
+
+/* ============================================================
+   Phones and tablets: a bottom tab bar with the four sections, so
+   AIherng is always in reach (the header menu hides them at this width).
+   ============================================================ */
+.mobile-tabbar {
+  display: none;
+}
+
+@media (max-width: 1180px) {
+  :root {
+    --tabbar-h: calc(62px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body {
+    padding-bottom: var(--tabbar-h);
+  }
+
+  .mobile-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: var(--tabbar-h);
+    padding: 0 6px env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--border-color);
+    background: var(--header-bg);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+  }
+
+  .mobile-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-tab-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 28px;
+    border-radius: var(--radius-full);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .mobile-tab-label {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-tab.active {
+    color: var(--text-main);
+  }
+
+  .mobile-tab.active .mobile-tab-icon {
+    background: var(--accent-terracotta-soft, rgba(255, 107, 61, 0.14));
+    color: var(--accent-text);
+  }
+
+  /* AIherng's icon always carries the accent, so it reads as the main thing to tap. */
+  .mobile-tab.ai .mobile-tab-icon {
+    color: var(--accent-text);
+  }
+
+  /* Bottom-sticky bars sit on top of the tab bar instead of behind it. */
+  .fs-pager,
+  .askbot-dock {
+    bottom: var(--tabbar-h);
+  }
+}
