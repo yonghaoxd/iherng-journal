@@ -338,10 +338,8 @@ export function FourSteps({
     page.id === '1'
       ? { text: 'Good start!', tone: 'good' }
       : page.id === '2' && elig.loan > 0
-        ? { text: 'Checked ✓', tone: 'good' }
-        : page.id === '3' && viewedCount >= VIEWING_GOAL
-          ? { text: 'Well done!', tone: 'good' }
-          : page.id === '4-checks' && decision && !decision.unknownPrice
+        ? { text: 'Checked', tone: 'good' }
+        : page.id === '4-checks' && decision && !decision.unknownPrice
             ? decision.passed === 2
               ? { text: 'Well done!', tone: 'good' }
               : { text: 'Look again', tone: 'warn' }
@@ -385,14 +383,6 @@ export function FourSteps({
 
 
       <section className="fs-card fs-sheet" aria-labelledby="fs-page-title">
-        <div className="fs-sheet-namebox" aria-hidden="true">
-          <span>
-            Name <i />
-          </span>
-          <span>
-            Class <i>4 Steps</i>
-          </span>
-        </div>
         {stamp && (
           <span className={`fs-stamp ${stamp.tone}`} aria-label={`Teacher's note: ${stamp.text}`}>
             {stamp.text}
@@ -405,9 +395,7 @@ export function FourSteps({
               {page.sub > 0 && ` · ${page.sub} of ${STEP_FOUR_PAGES.length}`}
             </span>
             <h1 id="fs-page-title" className="fs-sheet-title">
-              <span className="fs-hl">
-                {page.step === 4 && page.sub === 1 ? 'Make that informed decision and take that calculated risk.' : page.title}
-              </span>
+              {page.step === 4 && page.sub === 1 ? 'Make that informed decision and take that calculated risk.' : page.title}
             </h1>
             {page.id === '1' && (
               <p>
