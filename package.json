@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "vinext dev",
-    "prebuild": "node scripts/check-content.mjs && node scripts/generate-seo-assets.mjs",
+    "prebuild": "node scripts/patch-vinext.mjs && node scripts/check-content.mjs && node scripts/generate-seo-assets.mjs",
     "build": "vinext build",
     "seo": "node scripts/generate-seo-assets.mjs",
     "check": "node scripts/check-content.mjs",

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type SyntheticEvent } from 'react';
+import { useLayoutEffect, useState, type SyntheticEvent } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Eye, EyeOff, Home, Info, Plus, TrendingUp, X } from 'lucide-react';
 import { formatMYR } from '@/lib/calculator';
@@ -225,6 +225,12 @@ interface Draft {
 const EMPTY_DRAFT: Draft = { name: '', price: '', rent: '', channel: 'Subsale' };
 
 /**
+ * The notebook page shown last, so the next page can turn the right way. It lives
+ * outside React because each page is its own route and the component remounts.
+ */
+let lastPageIndex: number | null = null;
+
+/**
  * Sean's four basic steps as a notebook the reader fills in one page at a time.
  * `page` is a page id from FOUR_STEPS_PAGES; /four-steps itself opens on Step 1.
  * Saved in this browser only.
@@ -243,6 +249,17 @@ export function FourSteps({
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
   const [plansOpen, setPlansOpen] = useState(false);
   const page: FourStepsPage = findPage(pageId) ?? FOUR_STEPS_PAGES[0];
+
+  // Turn the page like a book: forward lifts the old page away to the left,
+  // back lays the earlier page down again. None on the first page load.
+  const [flip, setFlip] = useState<{ key: number; dir: 'forward' | 'back' } | null>(null);
+  useLayoutEffect(() => {
+    const index = FOUR_STEPS_PAGES.indexOf(page);
+    if (lastPageIndex !== null && lastPageIndex !== index) {
+      setFlip({ key: Date.now(), dir: index > lastPageIndex ? 'forward' : 'back' });
+    }
+    lastPageIndex = index;
+  }, [page]);
 
   const isInvest = state.intent === 'invest';
   const elig = loanEligibility({
@@ -382,7 +399,17 @@ export function FourSteps({
       </div>
 
 
-      <section className="fs-card fs-sheet" aria-labelledby="fs-page-title">
+      <section
+        className={`fs-card fs-sheet ${flip?.dir === 'back' ? 'fs-turn-in' : ''}`}
+        aria-labelledby="fs-page-title"
+        onAnimationEnd={(event) => {
+          const target = event.target as HTMLElement;
+          if (target === event.currentTarget || target.classList.contains('fs-leaf')) setFlip(null);
+        }}
+      >
+        {flip?.dir === 'forward' && (
+          <span key={flip.key} className="fs-leaf" aria-hidden="true" />
+        )}
         {stamp && (
           <span className={`fs-stamp ${stamp.tone}`} aria-label={`Teacher's note: ${stamp.text}`}>
             {stamp.text}

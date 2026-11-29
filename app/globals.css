@@ -8621,3 +8621,58 @@ p {
   .fs-notebook .fs-tabs a { padding: 8px 10px 24px; }
   .fs-stamp { top: 18px; right: 14px; font-size: 11px; }
 }
+
+/* Turning the page: forward lifts the old page away over the left edge,
+   back lays the earlier page down from the left. */
+.fs-leaf {
+  position: absolute;
+  inset: -1px;
+  z-index: 5;
+  border-radius: 14px;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to left, rgba(0, 0, 0, 0.08), transparent 30%),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 35px, var(--paper-rule) 35px, var(--paper-rule) 36px);
+  background-position: 0 0, 0 20px;
+  border: 1px solid #E6E1D6;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  pointer-events: none;
+  animation: fs-turn-away 0.6s cubic-bezier(0.45, 0.05, 0.4, 1) forwards;
+}
+
+@keyframes fs-turn-away {
+  0% {
+    transform: perspective(2400px) rotateY(0deg);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  60% {
+    box-shadow: 20px 10px 40px rgba(0, 0, 0, 0.25);
+  }
+  100% {
+    transform: perspective(2400px) rotateY(-100deg);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    opacity: 0.6;
+  }
+}
+
+.fs-notebook .fs-sheet.fs-turn-in {
+  transform-origin: left center;
+  animation: fs-turn-in 0.6s cubic-bezier(0.25, 0.6, 0.35, 1);
+}
+
+@keyframes fs-turn-in {
+  from {
+    transform: perspective(2400px) rotateY(-100deg);
+    opacity: 0.4;
+  }
+  to {
+    transform: perspective(2400px) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-leaf { display: none; }
+  .fs-notebook .fs-sheet.fs-turn-in { animation: none; }
+}
