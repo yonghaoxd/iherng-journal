@@ -60,6 +60,28 @@ series page filters by it.
   doesn't, in his order, at the end of the video." Then say who hosted the
   visit if Sean says so (the developer's team, or an owner/viewer).
 
+## Price for 4 Steps
+
+Every new review also gets an entry in `content/review-prices.json`, under
+`prices`, keyed by its slug. The 4 Steps "What next" page uses it to suggest
+reviewed projects within the reader's budget.
+
+```json
+"anisa-serenia-city": { "from": 730000, "to": 1000000 }
+```
+
+- Use the home price Sean states in the video, in RM: the asking, listing or
+  launch price for the units the review is about. Not a loan amount, a
+  renovation cost, shop lots or another project's price.
+- One figure: give `from` and leave `to` out.
+- RUMAWIP, PPAM, Rumah Selangorku or other schemes with eligibility rules: add
+  `"restricted"`, e.g. `"RUMAWIP affordable housing: eligibility rules apply."`
+- No stated home price, or not a home (factories, shops): leave the review out
+  of the file.
+
+Then update the review count in `app/property-reviews/page.tsx` and `README.md`,
+and build.
+
 There is no verbatim quote in a review, so `verify_quotes.py` doesn't apply;
 check figures against the transcript by hand.
 
