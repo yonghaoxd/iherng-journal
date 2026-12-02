@@ -281,6 +281,70 @@
     },
     "cempaka-seri-kota-seriemas": {
       "from": 380000
+    },
+    "met-1-residences-dutamas": {
+      "from": 680000,
+      "to": 700000
+    },
+    "the-pulse-residence-bandar-puteri-puchong": {
+      "from": 850000
+    },
+    "padang-residences-kota-semarak": {
+      "from": 580000
+    },
+    "zentro-residences-16-sierra": {
+      "from": 411000,
+      "to": 529000
+    },
+    "myra-senja-subang-2": {
+      "from": 660000
+    },
+    "tria-seputeh-old-klang-road": {
+      "from": 730000
+    },
+    "permata-gemma-gombak": {
+      "from": 1700000,
+      "to": 2400000
+    },
+    "trx-residences-kuala-lumpur": {
+      "from": 2000000,
+      "to": 2200000
+    },
+    "kuchai-sentral-kuchai-lama": {
+      "from": 520000,
+      "to": 560000
+    },
+    "tuai-barat-residence-setia-alam": {
+      "from": 600000
+    },
+    "sunway-belfield-kuala-lumpur": {
+      "from": 680000,
+      "to": 720000
+    },
+    "hampton-damansara-country-heights": {
+      "from": 680000,
+      "to": 1400000
+    },
+    "linkar-52-shah-alam": {
+      "from": 351000
+    },
+    "tropicana-miyu-petaling-jaya": {
+      "from": 800000,
+      "to": 900000
+    },
+    "alfa-bangsar-kuala-lumpur": {
+      "from": 1000000
+    },
+    "maya-bay-residences-gamuda-cove": {
+      "from": 400000
+    },
+    "laurel-residence-bangsar-south": {
+      "from": 460000,
+      "to": 490000
+    },
+    "erat-residence-alam-impian": {
+      "from": 598000,
+      "to": 1200000
     }
   }
 }

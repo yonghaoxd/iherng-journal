@@ -285,6 +285,26 @@ import skyAwaniResidence5Sentul from '@/content/articles/sky-awani-residence-5-s
 import viera15ShahAlam from '@/content/articles/viera-15-shah-alam.json';
 import anisaSereniaCity from '@/content/articles/anisa-serenia-city.json';
 import danauPuchong from '@/content/articles/danau-puchong.json';
+import met1Residences from '@/content/articles/met-1-residences-dutamas.json';
+import thePulseResidence from '@/content/articles/the-pulse-residence-bandar-puteri-puchong.json';
+import padangResidences from '@/content/articles/padang-residences-kota-semarak.json';
+import clarissaTropicanaCenang from '@/content/articles/clarissa-tropicana-cenang-langkawi.json';
+import zentroResidences from '@/content/articles/zentro-residences-16-sierra.json';
+import skyparkKepler from '@/content/articles/skypark-kepler-johor-bahru.json';
+import myraSenja from '@/content/articles/myra-senja-subang-2.json';
+import triaSeputeh from '@/content/articles/tria-seputeh-old-klang-road.json';
+import permataGemma from '@/content/articles/permata-gemma-gombak.json';
+import trxResidences from '@/content/articles/trx-residences-kuala-lumpur.json';
+import kuchaiSentral from '@/content/articles/kuchai-sentral-kuchai-lama.json';
+import tuaiBarat from '@/content/articles/tuai-barat-residence-setia-alam.json';
+import sunwayBelfield from '@/content/articles/sunway-belfield-kuala-lumpur.json';
+import hamptonDamansara from '@/content/articles/hampton-damansara-country-heights.json';
+import linkar52 from '@/content/articles/linkar-52-shah-alam.json';
+import tropicanaMiyu from '@/content/articles/tropicana-miyu-petaling-jaya.json';
+import alfaBangsar from '@/content/articles/alfa-bangsar-kuala-lumpur.json';
+import mayaBayResidences from '@/content/articles/maya-bay-residences-gamuda-cove.json';
+import laurelResidence from '@/content/articles/laurel-residence-bangsar-south.json';
+import eratResidence from '@/content/articles/erat-residence-alam-impian.json';
 import seriesData from '@/content/series.json';
 import viewCounts from '@/content/view-counts.json';
 import categoryList from '@/content/categories.json';
@@ -371,6 +391,26 @@ export const articles = [
   viera15ShahAlam,
   anisaSereniaCity,
   danauPuchong,
+  met1Residences,
+  thePulseResidence,
+  padangResidences,
+  clarissaTropicanaCenang,
+  zentroResidences,
+  skyparkKepler,
+  myraSenja,
+  triaSeputeh,
+  permataGemma,
+  trxResidences,
+  kuchaiSentral,
+  tuaiBarat,
+  sunwayBelfield,
+  hamptonDamansara,
+  linkar52,
+  tropicanaMiyu,
+  alfaBangsar,
+  mayaBayResidences,
+  laurelResidence,
+  eratResidence,
   avisa,
   metaResidences,
   manor,

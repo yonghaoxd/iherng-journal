@@ -46,7 +46,7 @@ Design notes, trade-offs (catalog routing rather than vectors or BM25, answer re
 
 ## The Journal
 
-The site has eighty-three property-review articles, 132 Asking Sean podcast articles and seventy-two buyer guides.
+The site has one hundred and three property-review articles, 132 Asking Sean podcast articles and seventy-two buyer guides.
 
 ## Run locally
 
