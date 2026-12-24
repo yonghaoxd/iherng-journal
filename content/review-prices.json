@@ -345,6 +345,66 @@
     "erat-residence-alam-impian": {
       "from": 598000,
       "to": 1200000
+    },
+    "skyline-embassy-jalan-ampang": {
+      "from": 680000,
+      "to": 700000
+    },
+    "societe-desa-sri-hartamas": {
+      "from": 600000,
+      "to": 1300000
+    },
+    "east-one-sjcc-subang-jaya": {
+      "from": 598000
+    },
+    "the-tropika-bukit-jalil": {
+      "from": 900000
+    },
+    "dquince-residences-damansara-perdana": {
+      "from": 600000
+    },
+    "elmina-ridge-city-of-elmina": {
+      "from": 1160000
+    },
+    "park-place-desa-parkcity": {
+      "from": 1550000,
+      "to": 1650000
+    },
+    "121-residences-petaling-jaya": {
+      "from": 580000,
+      "to": 630000
+    },
+    "tri-key-luna-se-ruma-eco-world": {
+      "from": 588000
+    },
+    "you-city-iii-cheras": {
+      "from": 570000
+    },
+    "setia-sky-seputeh": {
+      "from": 2800000
+    },
+    "the-clove-gamuda-gardens": {
+      "from": 900000
+    },
+    "aurora-sjcc-subang-jaya": {
+      "from": 700000,
+      "to": 850000
+    },
+    "gen-starz-old-klang-road": {
+      "from": 786000
+    },
+    "the-nine-elmina-green": {
+      "from": 900000
+    },
+    "adhara-selangor-cyber-valley-cyberjaya": {
+      "from": 900000
+    },
+    "noblegate-eco-majestic": {
+      "from": 1200000,
+      "to": 2700000
+    },
+    "quinton-residences-bandar-seri-coalfields": {
+      "from": 1000000
     }
   }
 }

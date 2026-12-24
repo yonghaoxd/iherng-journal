@@ -305,6 +305,46 @@ import alfaBangsar from '@/content/articles/alfa-bangsar-kuala-lumpur.json';
 import mayaBayResidences from '@/content/articles/maya-bay-residences-gamuda-cove.json';
 import laurelResidence from '@/content/articles/laurel-residence-bangsar-south.json';
 import eratResidence from '@/content/articles/erat-residence-alam-impian.json';
+import review121ResidencesPetalingJaya from '@/content/articles/121-residences-petaling-jaya.json';
+import adharaSelangorCyberValleyCyberjaya from '@/content/articles/adhara-selangor-cyber-valley-cyberjaya.json';
+import allSavingsOldLandedOrNewCondo from '@/content/articles/all-savings-old-landed-or-new-condo.json';
+import almost40FirstHomeOrBusiness from '@/content/articles/almost-40-first-home-or-business.json';
+import auroraSjccSubangJaya from '@/content/articles/aurora-sjcc-subang-jaya.json';
+import bookedCondoInARushFomo from '@/content/articles/booked-condo-in-a-rush-fomo.json';
+import buyHomeOrInvestmentWhenUnsure from '@/content/articles/buy-home-or-investment-when-unsure.json';
+import buySmallerHomeThenUpgradeSemiD from '@/content/articles/buy-smaller-home-then-upgrade-semi-d.json';
+import dquinceResidencesDamansaraPerdana from '@/content/articles/dquince-residences-damansara-perdana.json';
+import eastOneSjccSubangJaya from '@/content/articles/east-one-sjcc-subang-jaya.json';
+import elminaRidgeCityOfElmina from '@/content/articles/elmina-ridge-city-of-elmina.json';
+import fatherTransferringLeaseholdHouse from '@/content/articles/father-transferring-leasehold-house.json';
+import firstHome85PercentRentRule from '@/content/articles/first-home-85-percent-rent-rule.json';
+import genStarzOldKlangRoad from '@/content/articles/gen-starz-old-klang-road.json';
+import inheritanceSettleLoanOrInvest from '@/content/articles/inheritance-settle-loan-or-invest.json';
+import interestOnlyLoanCarLoanFurnishing from '@/content/articles/interest-only-loan-car-loan-furnishing.json';
+import investmentPropertyAt26LowSavings from '@/content/articles/investment-property-at-26-low-savings.json';
+import landedSuburbOrCityApartmentCommute from '@/content/articles/landed-suburb-or-city-apartment-commute.json';
+import malayReserveTownhouseRental from '@/content/articles/malay-reserve-townhouse-rental.json';
+import neighboursSplittingRoomsForRent from '@/content/articles/neighbours-splitting-rooms-for-rent.json';
+import noblegateEcoMajestic from '@/content/articles/noblegate-eco-majestic.json';
+import parkPlaceDesaParkcity from '@/content/articles/park-place-desa-parkcity.json';
+import payExtraForUnblockedView from '@/content/articles/pay-extra-for-unblocked-view.json';
+import propertyVsStocksOver30Years from '@/content/articles/property-vs-stocks-over-30-years.json';
+import quintonResidencesBandarSeriCoalfields from '@/content/articles/quinton-residences-bandar-seri-coalfields.json';
+import residensiBrickfieldsKualaLumpur from '@/content/articles/residensi-brickfields-kuala-lumpur.json';
+import retireAt45OnRentalIncome from '@/content/articles/retire-at-45-on-rental-income.json';
+import returningMalaysiansBuyKlProperty from '@/content/articles/returning-malaysians-buy-kl-property.json';
+import rm3000SalaryRentToOwnInvestment from '@/content/articles/rm3000-salary-rent-to-own-investment.json';
+import sellFarLandedHouseBeforeBuying from '@/content/articles/sell-far-landed-house-before-buying.json';
+import sellStocksToBuyFamilyPropertyShare from '@/content/articles/sell-stocks-to-buy-family-property-share.json';
+import setiaSkySeputeh from '@/content/articles/setia-sky-seputeh.json';
+import skylineEmbassyJalanAmpang from '@/content/articles/skyline-embassy-jalan-ampang.json';
+import societeDesaSriHartamas from '@/content/articles/societe-desa-sri-hartamas.json';
+import theCloveGamudaGardens from '@/content/articles/the-clove-gamuda-gardens.json';
+import theNineElminaGreen from '@/content/articles/the-nine-elmina-green.json';
+import theTropikaBukitJalil from '@/content/articles/the-tropika-bukit-jalil.json';
+import triKeyLunaSeRumaEcoWorld from '@/content/articles/tri-key-luna-se-ruma-eco-world.json';
+import unionSuitesBandarSunway from '@/content/articles/union-suites-bandar-sunway.json';
+import youCityIiiCheras from '@/content/articles/you-city-iii-cheras.json';
 import seriesData from '@/content/series.json';
 import viewCounts from '@/content/view-counts.json';
 import categoryList from '@/content/categories.json';
@@ -312,6 +352,8 @@ import stateList from '@/content/states.json';
 
 export const articles = [
   // Property reviews, newest first; the homepage and series page keep this order.
+  skylineEmbassyJalanAmpang,
+  societeDesaSriHartamas,
   quinnResidenceWangsaMaju,
   theJalil,
   hausOn15,
@@ -411,8 +453,26 @@ export const articles = [
   mayaBayResidences,
   laurelResidence,
   eratResidence,
+  eastOneSjccSubangJaya,
+  unionSuitesBandarSunway,
+  theTropikaBukitJalil,
+  dquinceResidencesDamansaraPerdana,
+  elminaRidgeCityOfElmina,
+  parkPlaceDesaParkcity,
+  review121ResidencesPetalingJaya,
+  triKeyLunaSeRumaEcoWorld,
+  youCityIiiCheras,
+  setiaSkySeputeh,
+  theCloveGamudaGardens,
+  auroraSjccSubangJaya,
+  genStarzOldKlangRoad,
   avisa,
   metaResidences,
+  theNineElminaGreen,
+  adharaSelangorCyberValleyCyberjaya,
+  residensiBrickfieldsKualaLumpur,
+  noblegateEcoMajestic,
+  quintonResidencesBandarSeriCoalfields,
   manor,
   cempaka,
   // iherng Podcast, newest episode first; series pages keep this order.
@@ -548,6 +608,26 @@ export const articles = [
   uncleDownPayment,
   rentalIncomeAt60,
   portfolioAt43,
+  firstHome85PercentRentRule,
+  rm3000SalaryRentToOwnInvestment,
+  interestOnlyLoanCarLoanFurnishing,
+  allSavingsOldLandedOrNewCondo,
+  malayReserveTownhouseRental,
+  landedSuburbOrCityApartmentCommute,
+  payExtraForUnblockedView,
+  almost40FirstHomeOrBusiness,
+  buySmallerHomeThenUpgradeSemiD,
+  investmentPropertyAt26LowSavings,
+  sellFarLandedHouseBeforeBuying,
+  fatherTransferringLeaseholdHouse,
+  propertyVsStocksOver30Years,
+  neighboursSplittingRoomsForRent,
+  returningMalaysiansBuyKlProperty,
+  retireAt45OnRentalIncome,
+  bookedCondoInARushFomo,
+  buyHomeOrInvestmentWhenUnsure,
+  sellStocksToBuyFamilyPropertyShare,
+  inheritanceSettleLoanOrInvest,
   defects,
   channels,
   hiddenCosts,

@@ -1,6 +1,6 @@
 {
   "catalog": {
-    "version": "f7a778066b96",
+    "version": "9a7431934a1c",
     "articles": [
       {
         "id": "affordable-housing-rumawip",
@@ -38,6 +38,78 @@
           "Can I rent out my affordable housing unit?",
           "How do affordable housing schemes affect other buyers?",
           "Should I buy an affordable unit or an open-market unit?"
+        ]
+      },
+      {
+        "id": "all-savings-old-landed-or-new-condo",
+        "title": "Should I put all my savings and EPF into an older landed house?",
+        "date": "2022-07-13",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 183,
+        "tag": "Subsale landed vs new condo",
+        "excerpt": "A single man in his mid-40s with RM750,000 to spend has booked a new KL condo but still wants a landed house. Sean suggests the condo, because it leaves his cash and EPF intact.",
+        "viewerQuestion": "Should he keep the condo booking, or wait and buy a landed house instead?",
+        "answer": "Keep the new apartment. It meets the same needs with little money up front, and could later be rented out to help him upgrade. Putting everything, including EPF, into an old house leaves no safety net while much of his life is still changing.",
+        "points": [
+          "The landed house will cost more than he thinks",
+          "RM750,000 no longer buys a decent new terrace",
+          "The apartment also works for a family",
+          "Older landed areas are hard to secure"
+        ],
+        "aliases": [
+          "all in",
+          "epf for house",
+          "subsale terrace renovation cost",
+          "old landed house",
+          "new condo",
+          "rm750,000 budget",
+          "mid-40s",
+          "gated and guarded",
+          "puncak alam",
+          "maintenance fee security"
+        ],
+        "questions": [
+          "Should I use all my EPF and savings to buy a landed house?",
+          "Is an old terrace house or a new condo better for RM750,000?",
+          "How much does it cost to renovate an old terrace house?",
+          "Are older landed housing areas a bad buy?",
+          "Is a condo suitable for ageing parents?"
+        ]
+      },
+      {
+        "id": "almost-40-first-home-or-business",
+        "title": "I'm 37 on a contract job. Should I rush to buy my first home?",
+        "date": "2022-05-13",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 179,
+        "tag": "Home vs growing a business",
+        "excerpt": "A 37-year-old on a RM5,000 contract has booked a RM689,000 condo through a rent-to-own scheme. Sean suggests a smaller unit later, and putting her energy into her cat-grooming business now.",
+        "viewerQuestion": "Is this property and scheme right for her, or is she already too late?",
+        "answer": "She isn't too late, but this unit is above her means. Sean suggests either a smaller unit in the area she already loves, or waiting two or three years while she turns the grooming into a real business.",
+        "points": [
+          "37 is not too late",
+          "Year six is the real test",
+          "A smaller unit fits her life better",
+          "The business has no ceiling"
+        ],
+        "aliases": [
+          "almost 40",
+          "37 years old",
+          "single buyer",
+          "contract job",
+          "houzkey",
+          "home-based business",
+          "cat grooming",
+          "too late to buy",
+          "small unit bangsar south",
+          "side business"
+        ],
+        "questions": [
+          "Is it too late to buy my first home at 37?",
+          "Should I buy property if I'm on a contract job?",
+          "Should I put my money into my business or a house?",
+          "Is a rent-to-own scheme good for first-time buyers?",
+          "Should a single person buy a smaller unit?"
         ]
       },
       {
@@ -219,6 +291,42 @@
           "Why do some new units stay unsold for years?",
           "Is stamp duty based on the purchase price or the government's valuation?",
           "What should I do if the bank's valuation is below my offer price?"
+        ]
+      },
+      {
+        "id": "booked-condo-in-a-rush-fomo",
+        "title": "I booked an RM800,000 condo on impulse. Should I go through with it?",
+        "date": "2022-01-27",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 169,
+        "tag": "FOMO and the four basic steps",
+        "excerpt": "A 25-year-old sales earner paid RM3,000 to book one of the last units at a sales gallery, then had doubts. Viewing more properties settled it, and he cancelled.",
+        "viewerQuestion": "Should he go ahead because the price may never come back, or walk away and keep looking?",
+        "answer": "Walking away was fine. The fear of missing out comes from not knowing what else is available, and seeing about 20 properties cures it. Go through the four steps in order, and book only when you can explain why this one is right.",
+        "points": [
+          "Know why you are buying",
+          "Know what you can borrow",
+          "See about 20 properties",
+          "Then take a calculated risk"
+        ],
+        "aliases": [
+          "fomo",
+          "booking fee refund",
+          "cancel booking",
+          "last units left",
+          "four basic steps",
+          "visit 20 properties",
+          "commission earner loan",
+          "sales gallery pressure",
+          "aurora subang jaya",
+          "impulse booking"
+        ],
+        "questions": [
+          "I booked a condo on impulse. Can I cancel?",
+          "How do I stop feeling FOMO about property?",
+          "How do banks assess commission income for a home loan?",
+          "How many properties should I view before buying?",
+          "Should I believe the agent who says only a few units are left?"
         ]
       },
       {
@@ -444,6 +552,42 @@
         ]
       },
       {
+        "id": "buy-home-or-investment-when-unsure",
+        "title": "I'm 44 and unsure where I'll live. Buy a home or an investment?",
+        "date": "2022-01-20",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 168,
+        "tag": "Home or investment first",
+        "excerpt": "A Penang woman living in her in-laws' house wants something of her own with RM400,000 to RM500,000. Sean suggests an investment unit first, checked against two numbers.",
+        "viewerQuestion": "Should she buy a home for later or an investment property, and is Batu Kawan a good choice?",
+        "answer": "Buy an investment unit whose rent covers the instalment, on the island or in Batu Kawan. It supports itself while she works out what she needs, and she can sell it, keep it or move in later.",
+        "points": [
+          "Needs become clearer with time",
+          "Two numbers reduce the risk",
+          "Certain rent or a future story",
+          "Landed isn't always the answer"
+        ],
+        "aliases": [
+          "home or investment first",
+          "44 years old",
+          "living with in-laws",
+          "penang island vs batu kawan",
+          "rm400,000 budget",
+          "transacted price",
+          "loan until 70",
+          "mother wants landed",
+          "self-sustaining property",
+          "affordable housing"
+        ],
+        "questions": [
+          "Should I buy a home or an investment property first?",
+          "Is it too late to buy property at 44?",
+          "Is Batu Kawan or Penang Island better for investment?",
+          "What should I buy if I don't know where I'll live?",
+          "How do I reduce the risk of a property price drop?"
+        ]
+      },
+      {
         "id": "buy-now-to-retire-in-later",
         "title": "Should I buy now the condo I'll downsize to in 20 years?",
         "date": "2025-09-04",
@@ -479,6 +623,42 @@
           "Does buying a property in joint names affect our loan margin?",
           "Is it better to sell my old apartment or keep it and buy another?",
           "When should I buy my retirement home?"
+        ]
+      },
+      {
+        "id": "buy-smaller-home-then-upgrade-semi-d",
+        "title": "Should we buy a smaller home now and upgrade to a semi-D later?",
+        "date": "2022-05-04",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 178,
+        "tag": "Upgrading from a smaller home",
+        "excerpt": "A couple who can't yet afford a RM1.7 million semi-D consider an RM800,000 townhouse first. Sean says skip the stepping stone and save the down payment for the home they want.",
+        "viewerQuestion": "Should they buy the townhouse now and swap it for the semi-D once they can afford it?",
+        "answer": "No. Prices no longer jump by the time you collect the keys, so the townhouse would probably earn little and tie up a loan slot. Save the money, and buy a semi-D on the subsale market in about three years.",
+        "points": [
+          "Flipping doesn't pay like it used to",
+          "You could get stuck in between",
+          "The semi-D will probably still be there",
+          "Big homes need more than a deposit"
+        ],
+        "aliases": [
+          "semi-d",
+          "co-home",
+          "eco ardence",
+          "stepping stone home",
+          "flip before vp",
+          "upgrade later",
+          "townhouse",
+          "subsale semi-d",
+          "save down payment",
+          "loan slot"
+        ],
+        "questions": [
+          "Should I buy a small house first and upgrade later?",
+          "Can I flip a new launch when I get the keys?",
+          "How much cash do I need for a semi-D?",
+          "Is it better to wait and buy subsale?",
+          "Should we buy a townhouse while saving for a semi-D?"
         ]
       },
       {
@@ -1519,6 +1699,42 @@
         ]
       },
       {
+        "id": "father-transferring-leasehold-house",
+        "title": "My father is giving me his old house. Renovate it or buy a new one?",
+        "date": "2022-03-12",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 174,
+        "tag": "Family transfer and renovation",
+        "excerpt": "A father of three is being given a single-storey house in Cheras with about 30 years left on the lease. Sean covers the transfer, the lease, and whether to spend RM300,000 on it.",
+        "viewerQuestion": "How should the transfer be done, and should he renovate the house or buy a bigger one?",
+        "answer": "On the numbers alone, buy a new home with his first-time buyer's loan and keep the old house. If he wants to stay for the community, extend the lease first, then refinance the house to pay for the renovation.",
+        "points": [
+          "Put it in both spouses' names",
+          "A gift doesn't use up a home loan",
+          "Rebuilding is harder than it looks",
+          "Moving costs more than money"
+        ],
+        "aliases": [
+          "transfer house from father",
+          "love and affection",
+          "stamp duty family transfer",
+          "leasehold 30 years left",
+          "extend lease",
+          "renovate single storey to double",
+          "cheras old house",
+          "joint name with wife",
+          "inheritance house",
+          "first-time buyer status"
+        ],
+        "questions": [
+          "How do I transfer my father's house to my name?",
+          "Should I put my wife's name on an inherited house?",
+          "Is it worth renovating a leasehold house with 30 years left?",
+          "Will a gifted house affect my 90% loan?",
+          "Should I extend the lease before renovating?"
+        ]
+      },
+      {
         "id": "fathers-gift-for-first-property",
         "title": "My father will give me RM300,000 for a property. What should I buy?",
         "date": "2024-09-21",
@@ -1678,6 +1894,42 @@
           "How much fire insurance coverage do I need for my house?",
           "Is the bank's fire insurance policy mandatory?",
           "Can I choose my own fire insurance instead of the bank's?"
+        ]
+      },
+      {
+        "id": "first-home-85-percent-rent-rule",
+        "title": "RM1 million landed home or RM600,000 apartment as our first property?",
+        "date": "2022-08-16",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 186,
+        "tag": "First home vs dream home",
+        "excerpt": "A couple aged 26 and 28 earning RM16,000 between them weigh a landed home against an apartment. Sean picks the apartment, if its rent could cover about 85% of the instalment.",
+        "viewerQuestion": "Should their first own-stay property be the RM1 million landed home or the RM600,000 apartment?",
+        "answer": "Buy the RM600,000 apartment. A first home should balance convenience and affordability, and Sean only goes ahead if the current rent for a similar unit could cover roughly 80% to 85% of the instalment, so that leaving is easy when life changes.",
+        "points": [
+          "The first home isn't the last one",
+          "The 85% rule keeps an exit open",
+          "RM1 million uses up your options",
+          "The highest-rent areas aren't built for families"
+        ],
+        "aliases": [
+          "85% rule",
+          "own stay first home",
+          "landed or condo first",
+          "rent cover instalment",
+          "exit strategy",
+          "rm600,000 apartment",
+          "rm1 million landed",
+          "joint income rm16,000",
+          "bangsar south family",
+          "couple first property"
+        ],
+        "questions": [
+          "Should our first home be landed or an apartment?",
+          "What is Sean's 85% own-stay rule?",
+          "Is a RM1 million house too much for a first home?",
+          "Should I buy my dream home as my first property?",
+          "What rent should my own-stay home be able to earn?"
         ]
       },
       {
@@ -2719,6 +2971,42 @@
         ]
       },
       {
+        "id": "inheritance-settle-loan-or-invest",
+        "title": "I'm inheriting RM500,000. Pay off my home loan or buy another unit?",
+        "date": "2021-12-20",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 166,
+        "tag": "Inheritance: loan or invest",
+        "excerpt": "A 31-year-old expects RM500,000 from his grandmother's house. Sean would park it in the home loan to save interest, then look for a unit whose rent covers its instalment.",
+        "viewerQuestion": "Should he use the money to clear the home loan, or buy a condo near the MRT in KL to rent out?",
+        "answer": "Start by parking the money in the Sendayan loan if it is a full-flexi loan, so it saves interest while he decides. Then, if he and his wife are comfortable managing tenants, repeat what worked in Kajang with another unit that pays for itself.",
+        "points": [
+          "Parking it buys time",
+          "He has already done it once",
+          "The foundations are in place",
+          "A windfall quietly raises your spending"
+        ],
+        "aliases": [
+          "inheritance money",
+          "windfall",
+          "settle home loan early",
+          "full flexi loan",
+          "park money in loan",
+          "rm500,000 cash",
+          "invest or pay off",
+          "sendayan",
+          "reduce interest",
+          "risk appetite"
+        ],
+        "questions": [
+          "I inherited money. Should I pay off my housing loan?",
+          "Should I invest or settle my mortgage with a lump sum?",
+          "What is a full-flexi home loan good for?",
+          "What should I do with RM500,000 in cash?",
+          "How do I stop a windfall from disappearing?"
+        ]
+      },
+      {
         "id": "inherited-house-sell-or-keep",
         "title": "My mother gave me her old house. Should I sell it?",
         "date": "2026-01-08",
@@ -2826,6 +3114,43 @@
           "What should I do first after inheriting property?",
           "How do I protect an inheritance from bad advice?",
           "How much mortgage insurance do I need?"
+        ]
+      },
+      {
+        "id": "interest-only-loan-car-loan-furnishing",
+        "title": "Should I pay interest only for five years, and clear my car loan?",
+        "date": "2022-07-22",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 184,
+        "tag": "Step-up loans and car loans",
+        "excerpt": "A landlord with two landed houses asks about step-up financing and settling a car loan early. Sean favours looser cash flow for a long hold, and warns that some car loans save little when settled early.",
+        "viewerQuestion": "Should he take step-up financing that charges only interest for five years, how much should he spend furnishing, and should he settle the car loan early?",
+        "answer": "For a property he plans to hold for decades, Sean would take the interest-only option, because rent could then cover the payment. Furnish every room to a basic, working standard, and settle the car loan early only if its interest is charged on the balance.",
+        "points": [
+          "Interest-only turns a top-up into a small surplus",
+          "Landed houses are weak on cash flow",
+          "Furnish the whole house, not one showpiece",
+          "Some car loans have the interest built in"
+        ],
+        "aliases": [
+          "step-up financing",
+          "interest only loan",
+          "car loan early settlement",
+          "hire purchase",
+          "refinance",
+          "furnishing budget landed house",
+          "easy payment plan",
+          "epp",
+          "lock-in period",
+          "good debt bad debt",
+          "kota kinabalu"
+        ],
+        "questions": [
+          "Should I take step-up financing that only charges interest for five years?",
+          "Is it worth settling my car loan early?",
+          "How much should I spend furnishing a landed house for rent?",
+          "Should I use instalment plans or pay cash for furnishing?",
+          "What is the difference between good debt and bad debt?"
         ]
       },
       {
@@ -2972,6 +3297,42 @@
           "How does the UK loan process differ from Malaysia's?",
           "What should I check before buying a UK property?",
           "Are UK property announcements and data more reliable than Malaysia's?"
+        ]
+      },
+      {
+        "id": "investment-property-at-26-low-savings",
+        "title": "I'm 26 with little saved. Should I buy a zero-booking-fee condo?",
+        "date": "2022-04-06",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 176,
+        "tag": "Low entry cost and FOMO",
+        "excerpt": "A 26-year-old engineer likes a RM600,000 condo on Old Klang Road that needs only RM15,000 up front. Sean says don't: a low entry price isn't a good deal, and flexibility matters more.",
+        "viewerQuestion": "Should he buy a property in a popular location at this stage, or wait?",
+        "answer": "Don't buy it. The price is only market value, the bank itself doubts he can afford it, and he would need a much higher salary by the time it is ready. Build an emergency fund first, then look at cheaper units that can be rented out straight away.",
+        "points": [
+          "Easy to enter isn't the same as a good deal",
+          "The bank has already answered",
+          "His own research says no",
+          "35 years is a long time to be tied down"
+        ],
+        "aliases": [
+          "26 years old",
+          "zero booking fee",
+          "low entry cost",
+          "old klang road",
+          "oversupply",
+          "fresh graduate",
+          "emergency fund",
+          "parents help down payment",
+          "80% loan",
+          "fomo young"
+        ],
+        "questions": [
+          "Should I buy an investment property at 26?",
+          "Is zero booking fee a good deal?",
+          "What does it mean if the bank only approves 80%?",
+          "Should I let my parents pay my down payment?",
+          "Is Old Klang Road oversupplied?"
         ]
       },
       {
@@ -3196,6 +3557,43 @@
           "What's the difference between individual title and strata title for landed homes?",
           "Can I close off the road in my individual-title housing area?",
           "Do I need approval to renovate my individual-title house?"
+        ]
+      },
+      {
+        "id": "landed-suburb-or-city-apartment-commute",
+        "title": "Should we leave our landed house for an apartment beside the LRT?",
+        "date": "2022-06-08",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 181,
+        "tag": "Convenience vs space",
+        "excerpt": "A father of three in Kajang spends up to four hours a day in traffic and is considering a smaller apartment next to an LRT station. Sean says yes, as long as the whole family agrees.",
+        "viewerQuestion": "Is it a good idea to trade the landed house for the apartment?",
+        "answer": "Yes. Getting back about 100 hours a month is worth more than extra space at this stage, and the apartment should be easy to rent out later. But moving affects everyone, so he should talk it through with his wife and children first.",
+        "points": [
+          "Four hours a day adds up",
+          "The whole family can move around without a car",
+          "It is a good investment afterwards",
+          "Daily life will feel different"
+        ],
+        "aliases": [
+          "commute",
+          "traffic jam",
+          "kajang",
+          "wangsa maju",
+          "lrt apartment",
+          "transit oriented development",
+          "tod",
+          "three kids",
+          "convenience over space",
+          "downsize to condo",
+          "move closer to work"
+        ],
+        "questions": [
+          "Should I sell my landed house and move closer to work?",
+          "Is living beside an LRT station worth it for a family?",
+          "How bad is a long commute compared with a bigger house?",
+          "What is the difference between living in landed and high-rise?",
+          "Should I rent out my old house after moving to a condo?"
         ]
       },
       {
@@ -3647,6 +4045,42 @@
         ]
       },
       {
+        "id": "malay-reserve-townhouse-rental",
+        "title": "Does Malay reserve status hurt the rent on a Mont Kiara townhouse?",
+        "date": "2022-06-21",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 182,
+        "tag": "Malay reserve land",
+        "excerpt": "A 31-year-old working in Qatar is about to buy a RM1.9 million Malay reserve townhouse. Sean likes the deal: tenants don't care about the land status, though resale will have fewer buyers.",
+        "viewerQuestion": "Should he buy it, and will the Malay reserve status affect renting it out?",
+        "answer": "Go ahead, if his emergency fund and insurance are in place. The status doesn't matter to tenants, rents in the area are strong, and he can afford it. The trade-off is a smaller pool of buyers when he sells.",
+        "points": [
+          "Tenants don't check the land title",
+          "Resale has fewer buyers",
+          "It is good value for the area",
+          "High income can stop suddenly"
+        ],
+        "aliases": [
+          "malay reserve land",
+          "bumi lot",
+          "rental yield",
+          "mont kiara townhouse",
+          "resale value",
+          "restricted buyers",
+          "overseas income",
+          "qatar",
+          "second property",
+          "high income"
+        ],
+        "questions": [
+          "Does Malay reserve land affect rental income?",
+          "Is Malay reserve property hard to sell?",
+          "Should I buy a RM1.9 million townhouse as an investment?",
+          "Do tenants care about Malay reserve or leasehold status?",
+          "How should I manage a high income when buying property?"
+        ]
+      },
+      {
         "id": "marriage-kids-and-property-portfolio",
         "title": "We're getting married and planning kids. How do we keep building our property portfolio?",
         "date": "2024-01-23",
@@ -3792,6 +4226,43 @@
           "Is it safe to buy a resale unit from a cancelled SPA?",
           "How do I buy property below the developer's price?",
           "Should I settle my loan if the rent already covers it?"
+        ]
+      },
+      {
+        "id": "neighbours-splitting-rooms-for-rent",
+        "title": "Can I stop my neighbours splitting their condo units into rooms?",
+        "date": "2022-02-15",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 172,
+        "tag": "Room rentals in your condo",
+        "excerpt": "About 80 owners in a Bangsar South condo signed up to turn two-bedroom units into four rooms. Sean says a resident's real power is in the house rules and a vote at the AGM.",
+        "viewerQuestion": "Is this common, and can residents do anything to stop it?",
+        "answer": "It is common in investment-heavy buildings and hard to stop, because those investors are owners too. The realistic route is to check the house rules, rally other owners and vote at the AGM, and to act on any tenant who causes damage or a nuisance.",
+        "points": [
+          "Investors are chasing a better return",
+          "House rules come first",
+          "Votes follow share units",
+          "Unsold units are the warning sign"
+        ],
+        "aliases": [
+          "partition rooms",
+          "co-living",
+          "room rental condo",
+          "house rules",
+          "agm vote",
+          "share units",
+          "jmb",
+          "mc",
+          "bulk purchase investors",
+          "airbnb in my condo",
+          "strata rights"
+        ],
+        "questions": [
+          "Can I stop my neighbour renting out rooms in my condo?",
+          "Is it legal to partition a condo into more rooms?",
+          "How do votes work at a condo AGM?",
+          "Can residents ban Airbnb in our building?",
+          "What happens when a developer sells unsold units in bulk?"
         ]
       },
       {
@@ -4579,6 +5050,42 @@
         ]
       },
       {
+        "id": "pay-extra-for-unblocked-view",
+        "title": "Is it worth paying RM20,000 more for a unit with a KLCC view?",
+        "date": "2022-05-22",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 180,
+        "tag": "Blocked view vs lower price",
+        "excerpt": "A 26-year-old salesperson booked a cheaper unit that faces another block's staircase. Sean would pay the extra, about RM100 a month, because a view makes renting and selling easier.",
+        "viewerQuestion": "Is the cheaper blocked-view unit a good buy, or is the KLCC view worth the extra money?",
+        "answer": "Sean would pay the extra RM20,000 if he could afford it, because it adds only about RM100 to the instalment and helps when letting or selling. But the answer depends on the tenant: a view matters for short stays, and hardly at all for room rental.",
+        "points": [
+          "RM20,000 is about RM100 a month",
+          "The rental plan decides its value",
+          "Furnishing follows the tenant too",
+          "More than one plan is safer"
+        ],
+        "aliases": [
+          "blocked view",
+          "klcc view",
+          "unit facing",
+          "facing another block",
+          "jalan tun razak",
+          "rental strategy",
+          "airbnb view",
+          "room rental",
+          "property sales career",
+          "marketing executive developer"
+        ],
+        "questions": [
+          "Is a unit with a blocked view harder to rent out?",
+          "Should I pay more for a KLCC view?",
+          "Does the view affect resale value?",
+          "How do I choose a rental strategy before buying?",
+          "Should I work in property sales or marketing?"
+        ]
+      },
+      {
         "id": "price-per-square-foot-explained",
         "title": "How should I use price per square foot when comparing projects?",
         "date": "2019-08-27",
@@ -4877,6 +5384,42 @@
           "Why buy property with a full loan instead of paying cash?",
           "How do I check if the rent can cover the loan instalment before buying?",
           "What should I do with spare cash when my loan rate is higher than FD rates?"
+        ]
+      },
+      {
+        "id": "property-vs-stocks-over-30-years",
+        "title": "Over 30 years, can property really beat RM1 million in stocks?",
+        "date": "2022-02-23",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 173,
+        "tag": "Property vs the stock market",
+        "excerpt": "A viewer doubts that rent can cover the costs and wonders if stocks would do better over 30 years. Sean says it depends on which investment you know, and how much cash you start with.",
+        "viewerQuestion": "Can property really make money over 30 years, compared with investing the same amount in stocks?",
+        "answer": "Yes, it can, because a tenant pays down the loan while you put in only a fraction of the price. But if you really have RM1 million and are skilled at stocks, stocks may suit you better. Choose the one you understand and can live with.",
+        "points": [
+          "Few people start with RM1 million",
+          "The tenant builds your equity",
+          "Good deals aren't sitting on the portals",
+          "Temperament matters"
+        ],
+        "aliases": [
+          "property vs stocks",
+          "30 years return",
+          "leverage",
+          "share market",
+          "rental yield vs dividend",
+          "inflation",
+          "equity from tenant",
+          "asset class",
+          "roi",
+          "diversification"
+        ],
+        "questions": [
+          "Is property a better investment than stocks over 30 years?",
+          "Can rental property really make money after all the costs?",
+          "How does a tenant build equity for me?",
+          "Where do investors find good property deals?",
+          "Should I put RM1 million in shares or property?"
         ]
       },
       {
@@ -5437,6 +5980,42 @@
         ]
       },
       {
+        "id": "retire-at-45-on-rental-income",
+        "title": "Can I retire at 45 and live on rental income alone?",
+        "date": "2022-02-03",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 170,
+        "tag": "Rental income for retirement",
+        "excerpt": "A 28-year-old in Penang wants to stop work at 45 and live off two or three more properties. Sean says it is hard: the loans outlast the salary, and RM500 a month won't carry a family.",
+        "viewerQuestion": "Is living on rental income alone realistic, and should he use his EPF to buy more property?",
+        "answer": "It is possible, but not easily, and not on his current path. The rent left after every instalment has to cover the family's living costs, while loans taken at 28 can run to 63. He should put his locked-up money to work and build an income he enjoys, instead of planning to stop.",
+        "points": [
+          "A paid-up flat can be lazy money",
+          "The loans last longer than the job",
+          "The third property is where people get stuck",
+          "Retiring at 45 could mean 45 more years to fund"
+        ],
+        "aliases": [
+          "retire early",
+          "retire at 45",
+          "live on rent",
+          "passive income",
+          "epf vs property",
+          "third property 70% loan",
+          "batu kawan",
+          "fully paid apartment",
+          "refinance",
+          "penang"
+        ],
+        "questions": [
+          "Can I live on rental income after I retire?",
+          "How many properties do I need to retire?",
+          "Should I use my EPF to buy investment property?",
+          "Should I refinance a fully paid apartment?",
+          "How do people buy a third property with a 70% loan?"
+        ]
+      },
+      {
         "id": "retiring-with-six-properties",
         "title": "We'll retire with six properties. What should we sell, and when?",
         "date": "2025-08-05",
@@ -5513,6 +6092,42 @@
         ]
       },
       {
+        "id": "returning-malaysians-buy-kl-property",
+        "title": "We're moving home from overseas. Is it a good time to buy in KL?",
+        "date": "2022-02-10",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 171,
+        "tag": "Overseas buyers and timing",
+        "excerpt": "A Sarawakian couple working in China want two properties before they return. Sean says timing starts with your own readiness, then explains what to buy and how to manage it from abroad.",
+        "viewerQuestion": "Is this the right time to buy, what should they buy in KL, and how can they handle it from overseas?",
+        "answer": "There is no single right time. Sean was positive about the market in early 2022, but the first question is whether you are ready. For rent, buy where jobs, trains and shops are, learn the basics first, and use reliable people if you can't be there.",
+        "points": [
+          "Start with yourself, then the area, then the economy",
+          "Rent follows jobs",
+          "Your entry price decides your return",
+          "Being abroad makes mistakes expensive"
+        ],
+        "aliases": [
+          "overseas malaysian",
+          "moving back to malaysia",
+          "market outlook",
+          "good time to buy",
+          "kl investment",
+          "4% rental yield",
+          "buy from abroad",
+          "sarawakian",
+          "remote landlord",
+          "entry price"
+        ],
+        "questions": [
+          "Is now a good time to buy property in Malaysia?",
+          "How do I buy a KL property while living overseas?",
+          "What kind of KL property rents out well?",
+          "Who can manage my unit if I live abroad?",
+          "What should I learn before investing in KL property?"
+        ]
+      },
+      {
         "id": "rm1-million-to-invest-in-property",
         "title": "I have RM1 million to invest in property. How would Sean structure it?",
         "date": "2023-09-08",
@@ -5546,6 +6161,43 @@
           "Should I buy in Sabah or West Malaysia?",
           "Is buying at auction a good idea?",
           "Where can I find below-market property deals?"
+        ]
+      },
+      {
+        "id": "rm3000-salary-rent-to-own-investment",
+        "title": "I earn RM3,000. Should I invest in a RM666,000 KL condo?",
+        "date": "2022-07-29",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 185,
+        "tag": "Investing beyond your means",
+        "excerpt": "An Ipoh viewer earning RM3,000 is offered a KL condo through a bank's rent-to-own scheme. Sean advises against it: the instalment would later take almost her whole salary.",
+        "viewerQuestion": "Can the rent support the instalment, and should she go ahead with this as her first investment?",
+        "answer": "No. The property is beyond her income, she hasn't seen the site, and the likely gain over the scheme's five years is too small for the risk. She should look for something she can afford, or raise her income first.",
+        "points": [
+          "The instalment would swallow her salary",
+          "The profit is thin even if it goes well",
+          "She hasn't visited the site",
+          "The person advising her gets paid if she signs"
+        ],
+        "aliases": [
+          "rm3,000 salary",
+          "low income investment",
+          "houzkey",
+          "rent to own",
+          "river park",
+          "bangsar south",
+          "ipoh investor",
+          "cannot afford",
+          "site visit",
+          "first investment",
+          "666k condo"
+        ],
+        "questions": [
+          "Can I invest in property with a RM3,000 salary?",
+          "Is a rent-to-own scheme good for an investment unit?",
+          "How much income do I need before investing in property?",
+          "Should I trust an agent's rental estimate?",
+          "Should I buy a KL condo while living in another state?"
         ]
       },
       {
@@ -5697,6 +6349,42 @@
         ]
       },
       {
+        "id": "sell-far-landed-house-before-buying",
+        "title": "Should I sell my old house first, or buy the new condo first?",
+        "date": "2022-03-22",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 175,
+        "tag": "Selling a house you don't use",
+        "excerpt": "A couple renovated a landed house in Rimbayu but rarely stay there. They want a KL condo due in 2025. Sean says decide first whether you want a fast sale or the best price.",
+        "viewerQuestion": "When should they list the old house, and should they buy the new one before or after selling it?",
+        "answer": "If their work will stay in KL, Sean would sell. The new instalments really bite only after completion, so they have until about 2025 to sell. Price it to sell quickly, or hold out for a better figure if they can afford the wait.",
+        "points": [
+          "Price decides how long it takes",
+          "The paperwork takes months too",
+          "Renovation rarely comes back in full",
+          "An empty house keeps costing you"
+        ],
+        "aliases": [
+          "sell first or buy first",
+          "bandar rimbayu",
+          "house too far",
+          "weekend home",
+          "rpgt",
+          "time to sell house",
+          "asking price",
+          "renovated house valuation",
+          "two instalments",
+          "upgrade timeline"
+        ],
+        "questions": [
+          "Should I sell my house before buying another?",
+          "How long does it take to sell a house in Malaysia?",
+          "Can I recover my renovation cost when I sell?",
+          "What should I do with a landed house I hardly use?",
+          "How do I price my house to sell?"
+        ]
+      },
+      {
         "id": "sell-leasehold-house-at-60",
         "title": "Should my mother sell her leasehold house before the lease gets too short?",
         "date": "2023-08-01",
@@ -5766,6 +6454,42 @@
           "Can I get a refinancing loan at 50?",
           "When does a leasehold property lose value?",
           "Is an overseas degree worth selling property for?"
+        ]
+      },
+      {
+        "id": "sell-stocks-to-buy-family-property-share",
+        "title": "Should I sell my stocks to buy out half of a family apartment?",
+        "date": "2022-01-13",
+        "series": "iherng-podcast",
+        "askingSeanEpisode": 167,
+        "tag": "Buying a relative's share",
+        "excerpt": "A 26-year-old wants to cash in his shares and buy his future father-in-law's half of an old, leaking flat. Sean sides with the girlfriend: sell it, and use a loan for another unit.",
+        "viewerQuestion": "Should he sell his stocks to buy the half share, and would a bank lend for it?",
+        "answer": "Sell it on the open market. Buying the share would lock almost all his money into one ageing flat and a family negotiation. If he likes the numbers, he could buy another unit in the same development with a loan and keep most of his stocks.",
+        "points": [
+          "Use cash for stocks and credit for property",
+          "Banks want clear ownership",
+          "Family deals blur easily",
+          "The sums work better with another unit"
+        ],
+        "aliases": [
+          "buy over share of property",
+          "half share house",
+          "co-owned property",
+          "father-in-law",
+          "sell stocks for property",
+          "bank loan half property",
+          "inherited apartment",
+          "leaking old flat",
+          "leverage",
+          "name on loan and title"
+        ],
+        "questions": [
+          "Can I get a bank loan to buy half a property?",
+          "Should I buy my in-law's share of a family apartment?",
+          "Should I sell my shares to buy property?",
+          "Can the house be in my wife's name but the loan in mine?",
+          "Should we sell an old inherited apartment or keep it?"
         ]
       },
       {
@@ -7643,6 +8367,112 @@
       "articleUrl": "https://iherng-journal.pages.dev/articles/affordable-housing-rumawip"
     },
     {
+      "id": "all-savings-old-landed-or-new-condo",
+      "series": "iherng-podcast",
+      "title": "Should I put all my savings and EPF into an older landed house?",
+      "excerpt": "A single man in his mid-40s with RM750,000 to spend has booked a new KL condo but still wants a landed house. Sean suggests the condo, because it leaves his cash and EPF intact.",
+      "date": "2022-07-13",
+      "tag": "Subsale landed vs new condo",
+      "question": {
+        "asker": "From E, a viewer who wrote in by email",
+        "context": "E is in his mid-40s and selling his PJ condo of 10 years at roughly break-even. He wants a home for himself, his girlfriend, future children and possibly his parents, for RM750,000 or less. He has booked a new KL condo due in three years, but is tempted by a subsale landed house in the outer suburbs. That would need about RM220,000 up front by his estimate, which is all his sale proceeds and EPF savings.",
+        "text": "Should he keep the condo booking, or wait and buy a landed house instead?"
+      },
+      "answer": {
+        "quote": "That will be my suggestion, which is to go for the brand new apartment.",
+        "summary": "Keep the new apartment. It meets the same needs with little money up front, and could later be rented out to help him upgrade. Putting everything, including EPF, into an old house leaves no safety net while much of his life is still changing."
+      },
+      "reasons": [
+        {
+          "title": "The landed house will cost more than he thinks",
+          "body": "Sean estimates about RM130,000 to RM140,000 for the down payment and fees, plus at least RM150,000 for renovation. Old houses hide roofing, piping, wiring and structural problems, and he says costs had risen 50% to 60% in a year."
+        },
+        {
+          "title": "RM750,000 no longer buys a decent new terrace",
+          "body": "Within the Klang Valley it mostly buys older subsale houses. New townships within reach of KL are usually above that."
+        },
+        {
+          "title": "The apartment also works for a family",
+          "body": "One level and a lift suit ageing parents, and the shared facilities are a safe place for children. A mall and an LRT station are close by."
+        },
+        {
+          "title": "Older landed areas are hard to secure",
+          "body": "Where housing roads are also through roads, residents must all agree and pay before a guard post can work. Sean sees maintenance fees as paying for security and some control over your surroundings."
+        }
+      ],
+      "actions": [
+        "Get a realistic renovation quote and add it to the 10% down payment, legal fees and stamp duty.",
+        "Keep an emergency fund, and be careful about using EPF as a deposit.",
+        "Ask how quickly you could rebuild the money if work or business turned bad.",
+        "Check whether a landed area is gated with one way in and out.",
+        "Leave a sales gallery without booking, and think it over at home first."
+      ],
+      "caveat": "If you handle stress well and are confident of earning the money back quickly, going landed can still be right. Sean says his preference for strata living is a personal opinion.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #183. The quoted line is verbatim; everything else is paraphrased. Figures are Sean's and the viewer's estimates in July 2022; property prices and renovation costs have changed since.",
+      "askingSeanEpisode": 183,
+      "video": {
+        "id": "5XPYmnlsKKE",
+        "title": "ASKING SEAN #183 | PUT IN ALL YOUR SAVINGS INTO A PROPERTY?",
+        "duration": "17:24",
+        "url": "https://www.youtube.com/watch?v=5XPYmnlsKKE"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/all-savings-old-landed-or-new-condo"
+    },
+    {
+      "id": "almost-40-first-home-or-business",
+      "series": "iherng-podcast",
+      "title": "I'm 37 on a contract job. Should I rush to buy my first home?",
+      "excerpt": "A 37-year-old on a RM5,000 contract has booked a RM689,000 condo through a rent-to-own scheme. Sean suggests a smaller unit later, and putting her energy into her cat-grooming business now.",
+      "date": "2022-05-13",
+      "tag": "Home vs growing a business",
+      "question": {
+        "asker": "From J, a viewer who first asked on Instagram",
+        "context": "J is 37, single and living with her mother. She earns RM5,000 a month on a contract that ends in December 2023, and grooms cats at people's homes as a side job. She has booked an 812 sq ft condo of about RM689,000 near KL Eco City through a bank's rent-to-own scheme, at about RM1,600 a month for five years and RM2,900 after that. She hopes to run the grooming from home.",
+        "text": "Is this property and scheme right for her, or is she already too late?"
+      },
+      "answer": {
+        "quote": "Why not settle for something that is smaller within a location that you prefer?",
+        "summary": "She isn't too late, but this unit is above her means. Sean suggests either a smaller unit in the area she already loves, or waiting two or three years while she turns the grooming into a real business."
+      },
+      "reasons": [
+        {
+          "title": "37 is not too late",
+          "body": "She can still get a loan of about 30 years, and he knows property investors who started at 55. Starting early helps, but a rushed purchase doesn't."
+        },
+        {
+          "title": "Year six is the real test",
+          "body": "The low payment lasts only five years. At RM5,000 a month he reckons a conventional loan would stretch to about RM500,000, so RM2,900 a month depends on her income growing."
+        },
+        {
+          "title": "A smaller unit fits her life better",
+          "body": "Units of about RM400,000 to RM450,000 in Bangsar South suit one or two people and are easy to rent out if she moves. The hurdle is the down payment, about RM80,000 to RM90,000."
+        },
+        {
+          "title": "The business has no ceiling",
+          "body": "A salary does. With no housing cost while she lives at home, this is a good time to build it, and few people know so clearly what they enjoy doing."
+        }
+      ],
+      "actions": [
+        "Work out whether you could pay the later, higher instalment on today's income.",
+        "Set a savings target for the down payment on a smaller unit in two to three years.",
+        "Give the business a name, a logo and a social media page, and post videos regularly.",
+        "Aim for the business to match your salary by the time the contract ends.",
+        "If you buy, check that the building's rules allow pets and a home business."
+      ],
+      "caveat": "The scheme itself isn't the problem. Sean applied for it himself during the pandemic, and says it can suit first-time owners who can handle the payments when they rise.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #179. The quoted line is verbatim; everything else is paraphrased. Figures are as the viewer and Sean stated them in May 2022. The scheme's terms and loan rates may have changed. Sean says a friend works for the developer. The suggestion to check building rules is an editorial note, not Sean's.",
+      "askingSeanEpisode": 179,
+      "video": {
+        "id": "bJTHK6PyO20",
+        "title": "ASKING SEAN #179 | That almost 40 dilemma",
+        "duration": "17:07",
+        "url": "https://www.youtube.com/watch?v=bJTHK6PyO20"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/almost-40-first-home-or-business"
+    },
+    {
       "id": "ancestral-landed-home-with-twins-coming",
       "series": "iherng-podcast",
       "title": "Twins are coming. Should we stretch for a RM1 million family house?",
@@ -7901,6 +8731,59 @@
         "url": "https://www.youtube.com/watch?v=5hLE117RMdk"
       },
       "articleUrl": "https://iherng-journal.pages.dev/articles/bank-value-vs-market-value"
+    },
+    {
+      "id": "booked-condo-in-a-rush-fomo",
+      "series": "iherng-podcast",
+      "title": "I booked an RM800,000 condo on impulse. Should I go through with it?",
+      "excerpt": "A 25-year-old sales earner paid RM3,000 to book one of the last units at a sales gallery, then had doubts. Viewing more properties settled it, and he cancelled.",
+      "date": "2022-01-27",
+      "tag": "FOMO and the four basic steps",
+      "question": {
+        "asker": "From D, a viewer who wrote in by email",
+        "context": "D is turning 26, rents a room in Subang Jaya and works in IT sales, where commission makes up much of his income. After missing out on another project, he paid RM3,000 to book a two-bedroom unit of 788 sq ft at about RM800,000, one of the last nine left. It was refundable within 30 days. At home he realised he might be overstretching, especially as he wants a car in a few years. He later viewed more places and cancelled.",
+        "text": "Should he go ahead because the price may never come back, or walk away and keep looking?"
+      },
+      "answer": {
+        "quote": "Most of the emails can be resolved by just viewing more properties.",
+        "summary": "Walking away was fine. The fear of missing out comes from not knowing what else is available, and seeing about 20 properties cures it. Go through the four steps in order, and book only when you can explain why this one is right."
+      },
+      "reasons": [
+        {
+          "title": "Know why you are buying",
+          "body": "A home is about your lifestyle, and an investment is about numbers. If you want both, look for rent that would cover about 70% to 80% of the instalment."
+        },
+        {
+          "title": "Know what you can borrow",
+          "body": "Banks may average commission over six or 12 months. Sean once missed the loan he wanted because of a forgotten credit card charge that had grown to a few hundred ringgit."
+        },
+        {
+          "title": "See about 20 properties",
+          "body": "Keep asking what else the same money buys. RM800,000 in Subang Jaya also bought older landed houses at the time, and only a visit shows how small 800 sq ft can feel."
+        },
+        {
+          "title": "Then take a calculated risk",
+          "body": "“Only nine units left” may be true, but the panic is yours. People often do their real research after paying the booking fee, when it is easier to justify the decision than to question it."
+        }
+      ],
+      "actions": [
+        "Get a loan estimate from a banker before you visit any gallery.",
+        "Check your credit report and clear small forgotten debts.",
+        "Search the same budget on a property portal, and assume real prices are about 10% to 15% below asking.",
+        "Before you pay, get the refund terms in writing, including how long the money takes to come back.",
+        "If you have already booked, use the refund period to view other places."
+      ],
+      "caveat": "You don't have to buy the cheapest or the best unit. Paying a little more for something you like is fine if you know that is what you are doing.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #169. The quoted line is verbatim; everything else is paraphrased. Sean says he used to work for developers and knows these sales lines. Figures are as stated in January 2022. This project has since been completed and is reviewed separately on this site.",
+      "askingSeanEpisode": 169,
+      "video": {
+        "id": "lXzkfmvJVcw",
+        "title": "ASKING SEAN #169 | CONTROL YOUR FOMO SYNDROME",
+        "duration": "16:46",
+        "url": "https://www.youtube.com/watch?v=lXzkfmvJVcw"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/booked-condo-in-a-rush-fomo"
     },
     {
       "id": "booking-fee-refund",
@@ -8221,6 +9104,59 @@
       "articleUrl": "https://iherng-journal.pages.dev/articles/bulk-purchase-second-property"
     },
     {
+      "id": "buy-home-or-investment-when-unsure",
+      "series": "iherng-podcast",
+      "title": "I'm 44 and unsure where I'll live. Buy a home or an investment?",
+      "excerpt": "A Penang woman living in her in-laws' house wants something of her own with RM400,000 to RM500,000. Sean suggests an investment unit first, checked against two numbers.",
+      "date": "2022-01-20",
+      "tag": "Home or investment first",
+      "question": {
+        "asker": "From A, a viewer who wrote in by email",
+        "context": "A is 44 and lives in Penang in a landed house shared by her mother-in-law, husband and brother-in-law. Her husband doesn't want to buy out the others, because he needs cash for his business. She owns no property. Her mother worries about her old age, will help a little, and wants her to buy landed. Her budget is RM400,000 to RM500,000, which won't buy a landed home on the island, so she is considering Batu Kawan.",
+        "text": "Should she buy a home for later or an investment property, and is Batu Kawan a good choice?"
+      },
+      "answer": {
+        "quote": "When you don't really need a home yet, then get an investment unit.",
+        "summary": "Buy an investment unit whose rent covers the instalment, on the island or in Batu Kawan. It supports itself while she works out what she needs, and she can sell it, keep it or move in later."
+      },
+      "reasons": [
+        {
+          "title": "Needs become clearer with time",
+          "body": "In five years she will know better how much space she wants and where. Buying a home now means guessing."
+        },
+        {
+          "title": "Two numbers reduce the risk",
+          "body": "Check the rent for the actual project and its recent transacted prices. If rent covers the instalment and the price is close to past sales, a sharp fall is less likely."
+        },
+        {
+          "title": "Certain rent or a future story",
+          "body": "An established island apartment can show its rent today. Batu Kawan is newer and has better infrastructure, but its growth is still a prediction."
+        },
+        {
+          "title": "Landed isn't always the answer",
+          "body": "Families often push for landed homes. On her budget it could mean buying somewhere she doesn't want to live or can't rent out."
+        }
+      ],
+      "actions": [
+        "Decide whether this purchase is for living in or for rent.",
+        "List apartments at RM400,000 to RM500,000, and note the asking rent for each project.",
+        "Ask your bank for the instalment at your age, because a loan usually has to end by 70.",
+        "Compare the asking price with recent transactions in the same building.",
+        "Keep a backup plan: could you live there yourself if you had to?"
+      ],
+      "caveat": "No property is free of risk, and rent can fall or stop. Sean believes affordable housing should stay with the people it was built for, not be bought as an investment.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #168. The quoted line is verbatim; everything else is paraphrased. Figures are as the viewer and Sean stated them in January 2022; loan rates, rents and prices have changed since.",
+      "askingSeanEpisode": 168,
+      "video": {
+        "id": "m3xZvDx0tGA",
+        "title": "ASKING SEAN #168 | RENTAL RATES & PAST TRANSACTED PRICE",
+        "duration": "11:25",
+        "url": "https://www.youtube.com/watch?v=m3xZvDx0tGA"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/buy-home-or-investment-when-unsure"
+    },
+    {
       "id": "buy-now-to-retire-in-later",
       "series": "iherng-podcast",
       "title": "Should I buy now the condo I'll downsize to in 20 years?",
@@ -8272,6 +9208,59 @@
         "url": "https://www.youtube.com/watch?v=FaMMOMiOs4M"
       },
       "articleUrl": "https://iherng-journal.pages.dev/articles/buy-now-to-retire-in-later"
+    },
+    {
+      "id": "buy-smaller-home-then-upgrade-semi-d",
+      "series": "iherng-podcast",
+      "title": "Should we buy a smaller home now and upgrade to a semi-D later?",
+      "excerpt": "A couple who can't yet afford a RM1.7 million semi-D consider an RM800,000 townhouse first. Sean says skip the stepping stone and save the down payment for the home they want.",
+      "date": "2022-05-04",
+      "tag": "Upgrading from a smaller home",
+      "question": {
+        "asker": "From E, a viewer who wrote in by email",
+        "context": "E and her partner each own one property under construction, bought for investment. They want a landed home in Eco Ardence in about three years and love a semi-D priced at about RM1.7 million, but can't afford it while they are putting money into new businesses. A townhouse of about RM800,000, or roughly RM3,000 a month, is within reach.",
+        "text": "Should they buy the townhouse now and swap it for the semi-D once they can afford it?"
+      },
+      "answer": {
+        "quote": "I will just keep that money first, keep that bullet first.",
+        "summary": "No. Prices no longer jump by the time you collect the keys, so the townhouse would probably earn little and tie up a loan slot. Save the money, and buy a semi-D on the subsale market in about three years."
+      },
+      "reasons": [
+        {
+          "title": "Flipping doesn't pay like it used to",
+          "body": "Sean assumes an RM800,000 home will still be worth about RM800,000 at handover. After months of selling, interest and tax, he estimates a gain of only about RM10,000 to RM12,000."
+        },
+        {
+          "title": "You could get stuck in between",
+          "body": "If the townhouse doesn't sell at your price, you can't rent it out comfortably either, because you need the cash and the loan slot for the semi-D."
+        },
+        {
+          "title": "The semi-D will probably still be there",
+          "body": "Some buyers will want to sell after handover, and he expects prices close to today's. With a subsale home you can also see the actual view, neighbours and condition."
+        },
+        {
+          "title": "Big homes need more than a deposit",
+          "body": "He puts the cash needed at about RM300,000 to RM400,000, plus RM200,000 to RM300,000 for renovation, and a semi-D takes a lot of upkeep."
+        }
+      ],
+      "actions": [
+        "Ask whether your family plans really need a semi-D's space.",
+        "List when your current properties will be completed, and set aside furnishing money and a few months of instalments.",
+        "Set a joint savings goal, for example RM300,000 over three years.",
+        "Avoid buying anything else, so the loan slot stays free.",
+        "Watch subsale listings in the earlier phases of the same township."
+      ],
+      "caveat": "If your income is strong and secure, you could go straight for the semi-D now, while developer packages keep the cash needed low. Sean's price forecast is his own view, not a guarantee.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #178. The quoted line is verbatim; everything else is paraphrased. Figures are as the viewer and Sean stated them in May 2022; prices, loan rates and property gains tax have changed since.",
+      "askingSeanEpisode": 178,
+      "video": {
+        "id": "qWMs-GpJAbo",
+        "title": "ASKING SEAN #178 | SAVE UP YOUR SLOT AND CAPITAL",
+        "duration": "15:09",
+        "url": "https://www.youtube.com/watch?v=qWMs-GpJAbo"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/buy-smaller-home-then-upgrade-semi-d"
     },
     {
       "id": "buying-auction-property",
@@ -9753,6 +10742,59 @@
       "articleUrl": "https://iherng-journal.pages.dev/articles/failed-airbnb-studio-investment"
     },
     {
+      "id": "father-transferring-leasehold-house",
+      "series": "iherng-podcast",
+      "title": "My father is giving me his old house. Renovate it or buy a new one?",
+      "excerpt": "A father of three is being given a single-storey house in Cheras with about 30 years left on the lease. Sean covers the transfer, the lease, and whether to spend RM300,000 on it.",
+      "date": "2022-03-12",
+      "tag": "Family transfer and renovation",
+      "question": {
+        "asker": "From T, a viewer who wrote in by email",
+        "context": "T is in his early 40s and lives with his wife, three children and retired parents in his father's single-storey leasehold house in Cheras. It is worth about RM550,000 with about 30 years left on the lease. His father wants to transfer it to him. T owns no property and has some cash and shares. He is considering adding a second storey for about RM300,000.",
+        "text": "How should the transfer be done, and should he renovate the house or buy a bigger one?"
+      },
+      "answer": {
+        "quote": "I will definitely get a new property because you have zero property.",
+        "summary": "On the numbers alone, buy a new home with his first-time buyer's loan and keep the old house. If he wants to stay for the community, extend the lease first, then refinance the house to pay for the renovation."
+      },
+      "reasons": [
+        {
+          "title": "Put it in both spouses' names",
+          "body": "Sean thinks that is fair and gives his wife security, although both must then sign to sell. He would leave the children out. A family transfer costs less in stamp duty, but legal fees still apply."
+        },
+        {
+          "title": "A gift doesn't use up a home loan",
+          "body": "The limit on 90% loans counts housing loans, not houses. With no loan in his name, he can still borrow as a first-time buyer."
+        },
+        {
+          "title": "Rebuilding is harder than it looks",
+          "body": "He would need approvals, a rental home for months and someone to manage it all. Sean prefers a registered professional who handles the project, because cheap contractors can cut corners you can't see."
+        },
+        {
+          "title": "Moving costs more than money",
+          "body": "The children's friends, the neighbours and the familiar places are all there. That matters, but younger buyers may not pay a premium for a renovated house in an old area."
+        }
+      ],
+      "actions": [
+        "Ask a lawyer to quote for the transfer, including any stamp duty relief between parent and child.",
+        "Ask the land office what renewing the lease would cost and how long it takes.",
+        "Compare lease renewal plus renovation with the price of a newer house of the size you need.",
+        "If you renovate, hire an architect or designer who also manages the project.",
+        "Discuss the options with the whole family, including the children."
+      ],
+      "caveat": "Sean hasn't renewed a lease himself, and his figures for it are guesses. Refinancing works only if the bank's valuation and your income support it.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #174. The quoted line is verbatim; everything else is paraphrased. Figures are as the viewer and Sean stated them in March 2022. Stamp duty relief for family transfers has changed since, and land rules differ by state, so confirm both with a lawyer.",
+      "askingSeanEpisode": 174,
+      "video": {
+        "id": "PiOs-uiz-bU",
+        "title": "ASKING SEAN #174 | MY DAD IS GIVING ME HIS HOUSE",
+        "duration": "17:15",
+        "url": "https://www.youtube.com/watch?v=PiOs-uiz-bU"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/father-transferring-leasehold-house"
+    },
+    {
       "id": "fathers-gift-for-first-property",
       "series": "iherng-podcast",
       "title": "My father will give me RM300,000 for a property. What should I buy?",
@@ -9963,6 +11005,59 @@
         "url": "https://www.youtube.com/watch?v=5HY43sm0PQc"
       },
       "articleUrl": "https://iherng-journal.pages.dev/articles/fire-insurance-for-landed-homes"
+    },
+    {
+      "id": "first-home-85-percent-rent-rule",
+      "series": "iherng-podcast",
+      "title": "RM1 million landed home or RM600,000 apartment as our first property?",
+      "excerpt": "A couple aged 26 and 28 earning RM16,000 between them weigh a landed home against an apartment. Sean picks the apartment, if its rent could cover about 85% of the instalment.",
+      "date": "2022-08-16",
+      "tag": "First home vs dream home",
+      "question": {
+        "asker": "From M, a viewer who wrote in by email",
+        "context": "M and his partner are 28 and 26, with a joint basic income of RM16,000 a month and RM100,000 in savings besides EPF. They have applied for a loan on a landed home of about RM1 million, but are also considering a RM600,000 apartment to live in for about five years and rent out later. One works in PJ and the other in KL, and both expect to change jobs every two to three years.",
+        "text": "Should their first own-stay property be the RM1 million landed home or the RM600,000 apartment?"
+      },
+      "answer": {
+        "quote": "I do not encourage anybody to buy your dream home as your first property.",
+        "summary": "Buy the RM600,000 apartment. A first home should balance convenience and affordability, and Sean only goes ahead if the current rent for a similar unit could cover roughly 80% to 85% of the instalment, so that leaving is easy when life changes."
+      },
+      "reasons": [
+        {
+          "title": "The first home isn't the last one",
+          "body": "Treating it as a home for 50 years makes the decision harder and more expensive. Sean thinks a real dream home comes at around 40 to 50, when career and family needs are clear."
+        },
+        {
+          "title": "The 85% rule keeps an exit open",
+          "body": "If rent nearly covers the instalment, you can move out and let the unit with only a small top-up while the tenant helps pay the loan. Owners who over-renovate a landed home often can't recover the cost through rent or sale."
+        },
+        {
+          "title": "RM1 million uses up your options",
+          "body": "The instalment, roughly RM3,500 to RM3,800 a month by his estimate, raises their DSR and leaves less room for later investments. Renovation could take the whole RM100,000."
+        },
+        {
+          "title": "The highest-rent areas aren't built for families",
+          "body": "Places like Bangsar South earn high rent because people stay two or three years for work. They favour convenience and small units, so a home that also suits a family sits somewhere in between."
+        }
+      ],
+      "actions": [
+        "Choose a location close to work first, then check food, groceries and other daily needs.",
+        "Look up current rents for similar units and compare them with 85% of the instalment.",
+        "Keep at least six months of expenses as an emergency fund after paying for the purchase.",
+        "If you grew up in a landed home, rent an apartment for a weekend or a week before you commit.",
+        "Move up to a bigger home once your income and family needs are clearer."
+      ],
+      "caveat": "This suits people who also want to invest. If your parents are giving you the house, or you are already well off, the sums are different.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #186. The quoted line is verbatim; everything else is paraphrased. Figures are as the viewer and Sean stated them in August 2022; loan rates, rents and renovation costs have changed since.",
+      "askingSeanEpisode": 186,
+      "video": {
+        "id": "OmPGm-OTZBM",
+        "title": "ASKING SEAN #186 | 85% OWNSTAY RULE",
+        "duration": "15:25",
+        "url": "https://www.youtube.com/watch?v=OmPGm-OTZBM"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/first-home-85-percent-rent-rule"
     },
     {
       "id": "first-home-at-auction",
@@ -11450,6 +12545,59 @@
       "articleUrl": "https://iherng-journal.pages.dev/articles/how-to-calculate-rental-roi"
     },
     {
+      "id": "inheritance-settle-loan-or-invest",
+      "series": "iherng-podcast",
+      "title": "I'm inheriting RM500,000. Pay off my home loan or buy another unit?",
+      "excerpt": "A 31-year-old expects RM500,000 from his grandmother's house. Sean would park it in the home loan to save interest, then look for a unit whose rent covers its instalment.",
+      "date": "2021-12-20",
+      "tag": "Inheritance: loan or invest",
+      "question": {
+        "asker": "From R, a viewer who asked on Instagram",
+        "context": "R is 31 and his wife is 32, with a joint net income of RM15,000. They have just booked a landed home in Bandar Sri Sendayan for RM609,000, with an instalment of about RM2,000. They also own an apartment in Kajang whose RM1,200 rent matches its instalment. They have two car loans, a year of emergency savings and medical insurance. He expects about RM500,000 from the sale of his late grandmother's house.",
+        "text": "Should he use the money to clear the home loan, or buy a condo near the MRT in KL to rent out?"
+      },
+      "answer": {
+        "quote": "Real estate investment is not as passive as people think.",
+        "summary": "Start by parking the money in the Sendayan loan if it is a full-flexi loan, so it saves interest while he decides. Then, if he and his wife are comfortable managing tenants, repeat what worked in Kajang with another unit that pays for itself."
+      },
+      "reasons": [
+        {
+          "title": "Parking it buys time",
+          "body": "Interest on a flexi loan is worked out daily on what you owe. The money cuts that interest and can still be taken out when a good property appears."
+        },
+        {
+          "title": "He has already done it once",
+          "body": "He spent RM15,000 on the Kajang unit and the rent covers the instalment. Repeating a method you know is safer than trying something new with a large sum."
+        },
+        {
+          "title": "The foundations are in place",
+          "body": "With emergency savings and insurance sorted, he is choosing to take a risk, not being forced to."
+        },
+        {
+          "title": "A windfall quietly raises your spending",
+          "body": "With half a million in the bank, everything looks cheap. A clear five- or ten-year goal stops the money from draining away."
+        }
+      ],
+      "actions": [
+        "Ask the bank whether the loan is full-flexi, and how to withdraw money from it.",
+        "Agree with your wife on how much risk and tenant work you both want.",
+        "Look for units whose rent covers the instalment, and keep the cash parked until then.",
+        "Set a five-year and a ten-year goal for the money.",
+        "Budget for an agent or manager if you don't want to handle tenants yourselves."
+      ],
+      "caveat": "If owing money makes you anxious, clearing the loan is a sound choice too. Sean borrows more than most people and was very optimistic about property at the time.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #166. The quoted line is verbatim; everything else is paraphrased. Sean says he works with The Makeover Guys and a sister leasing and management business that handle his own units. He also mentions crypto, which is far riskier than saving loan interest. Figures are as stated in December 2021.",
+      "askingSeanEpisode": 166,
+      "video": {
+        "id": "rV3p3MqaqI4",
+        "title": "ASKING SEAN #166 | SETTLE LOAN OR INVEST MORE?",
+        "duration": "11:18",
+        "url": "https://www.youtube.com/watch?v=rV3p3MqaqI4"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/inheritance-settle-loan-or-invest"
+    },
+    {
       "id": "inherited-house-sell-or-keep",
       "series": "iherng-podcast",
       "title": "My mother gave me her old house. Should I sell it?",
@@ -11607,6 +12755,59 @@
         "url": "https://www.youtube.com/watch?v=XffjV7qr2YU"
       },
       "articleUrl": "https://iherng-journal.pages.dev/articles/inherited-three-properties-at-23"
+    },
+    {
+      "id": "interest-only-loan-car-loan-furnishing",
+      "series": "iherng-podcast",
+      "title": "Should I pay interest only for five years, and clear my car loan?",
+      "excerpt": "A landlord with two landed houses asks about step-up financing and settling a car loan early. Sean favours looser cash flow for a long hold, and warns that some car loans save little when settled early.",
+      "date": "2022-07-22",
+      "tag": "Step-up loans and car loans",
+      "question": {
+        "asker": "From A, a viewer from Kota Kinabalu",
+        "context": "A bought a 10-year-old double-storey house in JB for RM678,000 in 2020 and spent almost RM50,000 furnishing it. It could rent for just over RM2,000, while the loan costs RM2,700 a month. A second landed house in Kota Kinabalu is on the way. He also has six and a half years left on a RM68,000 car loan at 3.1%.",
+        "text": "Should he take step-up financing that charges only interest for five years, how much should he spend furnishing, and should he settle the car loan early?"
+      },
+      "answer": {
+        "quote": "Aim for completion of the space rather than perfection of an element.",
+        "summary": "For a property he plans to hold for decades, Sean would take the interest-only option, because rent could then cover the payment. Furnish every room to a basic, working standard, and settle the car loan early only if its interest is charged on the balance."
+      },
+      "reasons": [
+        {
+          "title": "Interest-only turns a top-up into a small surplus",
+          "body": "At RM2,700 he pays about RM700 a month from his own pocket. At about RM1,700, the same rent leaves roughly RM300. He repays less principal, but Sean expects similar growth in value and rent either way."
+        },
+        {
+          "title": "Landed houses are weak on cash flow",
+          "body": "Their prices are high compared with rent, which is why Sean usually buys high-rise units. That makes the lower payment more useful here."
+        },
+        {
+          "title": "Furnish the whole house, not one showpiece",
+          "body": "A tenant needs a working kitchen, beds, fans, lights, curtains, wardrobes and water heaters. A RM6,000 sofa in a house without beds doesn't help. Larger houses cost more to furnish."
+        },
+        {
+          "title": "Some car loans have the interest built in",
+          "body": "With a fixed hire-purchase loan, interest is worked out at the start, so paying early may save little. If the interest is charged daily on the balance, settling early makes sense."
+        }
+      ],
+      "actions": [
+        "Check whether your home loan has a lock-in period before refinancing.",
+        "Ask the bank how interest on your car loan is calculated and what you would really save.",
+        "Save the difference from a lower instalment instead of spending it.",
+        "Compare your unit with fully furnished listings nearby and match the basics.",
+        "Use zero-interest instalment plans to keep cash in hand, only for things you need."
+      ],
+      "caveat": "Easy credit is dangerous without discipline: credit cards and personal loans can ruin you. Step-up financing means higher payments later, so plan for them.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #184. The quoted line is verbatim; everything else is paraphrased. Sean promotes The Makeover Guys, the furnishing company where he works and which the viewer used, and mentions its instalment plan. Figures are as stated in July 2022; bank products, interest rates and hire-purchase rules may have changed.",
+      "askingSeanEpisode": 184,
+      "video": {
+        "id": "1lN3NILP1aw",
+        "title": "ASKING SEAN #184 | BUILD WEALTH USING DEBTS",
+        "duration": "16:00",
+        "url": "https://www.youtube.com/watch?v=1lN3NILP1aw"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/interest-only-loan-car-loan-furnishing"
     },
     {
       "id": "invest-first-or-save-for-dream-home",
@@ -11819,6 +13020,59 @@
         "url": "https://www.youtube.com/watch?v=RCP-PGLw3zw"
       },
       "articleUrl": "https://iherng-journal.pages.dev/articles/investing-in-uk-vs-malaysia"
+    },
+    {
+      "id": "investment-property-at-26-low-savings",
+      "series": "iherng-podcast",
+      "title": "I'm 26 with little saved. Should I buy a zero-booking-fee condo?",
+      "excerpt": "A 26-year-old engineer likes a RM600,000 condo on Old Klang Road that needs only RM15,000 up front. Sean says don't: a low entry price isn't a good deal, and flexibility matters more.",
+      "date": "2022-04-06",
+      "tag": "Low entry cost and FOMO",
+      "question": {
+        "asker": "From E, a viewer who wrote in by email",
+        "context": "E is turning 26, lives with his family and earns a base pay of about RM3,800 plus allowances as a project engineer. His savings are mostly in unit trusts and ETFs. He is looking at a condo on Old Klang Road for about RM600,000, ready in four years, with no booking fee and about RM15,000 to pay. The instalment would be about RM2,400 a month, against local rents of RM2,300 to RM2,800. The bank offers only 80%, but his parents would help with the other 10%.",
+        "text": "Should he buy a property in a popular location at this stage, or wait?"
+      },
+      "answer": {
+        "quote": "I would suggest to have flexibility as your top priority when you're 26.",
+        "summary": "Don't buy it. The price is only market value, the bank itself doubts he can afford it, and he would need a much higher salary by the time it is ready. Build an emergency fund first, then look at cheaper units that can be rented out straight away."
+      },
+      "reasons": [
+        {
+          "title": "Easy to enter isn't the same as a good deal",
+          "body": "At about RM680 per sq ft he is paying the going rate. What attracts him is the zero booking fee and the small amount of cash."
+        },
+        {
+          "title": "The bank has already answered",
+          "body": "An 80% offer means its own risk checks don't support 90%. By his own worst-case sums, he would need about RM7,500 a month in 2026."
+        },
+        {
+          "title": "His own research says no",
+          "body": "He saw only about 40% of windows lit at night and many new projects on the way. The arguments in favour sound like the agents' words, not his."
+        },
+        {
+          "title": "35 years is a long time to be tied down",
+          "body": "At 26 you may want to change careers, move abroad or start something. An instalment makes each of those harder."
+        }
+      ],
+      "actions": [
+        "Save six months of expenses first; for him, about RM15,000 by the end of the year.",
+        "Practise by putting the imaginary instalment into savings every month.",
+        "View more properties, including subsale and completed unsold units with real rental records.",
+        "If your parents want to help, look at units of about RM380,000 to RM450,000 that can be let immediately.",
+        "Look at your boss's job and pay, and ask whether that is where you want to be in three to five years."
+      ],
+      "caveat": "Sean says he might answer differently for someone aged 34. Riskier investments he mentions as alternatives, such as crypto and NFTs, can lose most of their value.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #176. The quoted line is verbatim; everything else is paraphrased. The viewer had budgeted for a furnishing package from The Makeover Guys, where Sean works. Figures are as stated in April 2022; interest rates and prices have changed since.",
+      "askingSeanEpisode": 176,
+      "video": {
+        "id": "pm3c8WqGcMA",
+        "title": "ASKING SEAN #176 | FLEXIBILITY SHOULD BE TOP PRIORITY WHEN YOU'RE YOUNG",
+        "duration": "21:10",
+        "url": "https://www.youtube.com/watch?v=pm3c8WqGcMA"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/investment-property-at-26-low-savings"
     },
     {
       "id": "johor-rts-or-klang-valley-first-buy",
@@ -12137,6 +13391,59 @@
         "url": "https://www.youtube.com/watch?v=3ANL72XihtY"
       },
       "articleUrl": "https://iherng-journal.pages.dev/articles/landed-home-labels-and-guarded-areas"
+    },
+    {
+      "id": "landed-suburb-or-city-apartment-commute",
+      "series": "iherng-podcast",
+      "title": "Should we leave our landed house for an apartment beside the LRT?",
+      "excerpt": "A father of three in Kajang spends up to four hours a day in traffic and is considering a smaller apartment next to an LRT station. Sean says yes, as long as the whole family agrees.",
+      "date": "2022-06-08",
+      "tag": "Convenience vs space",
+      "question": {
+        "asker": "From D, a viewer who wrote in by email",
+        "context": "D lives in a 24 by 75 ft terrace house in Kajang worth a little over RM600,000, with about RM100,000 left on the loan. Driving to his office in PJ and back can take up to four hours a day, and the MRT doesn't help much. He has a wife, three school-age children and two cats. He is considering an apartment in Wangsa Maju beside an LRT station and a mall, which costs more. Money isn't an issue.",
+        "text": "Is it a good idea to trade the landed house for the apartment?"
+      },
+      "answer": {
+        "quote": "I will always pay for convenience, then only comfort, then only space.",
+        "summary": "Yes. Getting back about 100 hours a month is worth more than extra space at this stage, and the apartment should be easy to rent out later. But moving affects everyone, so he should talk it through with his wife and children first."
+      },
+      "reasons": [
+        {
+          "title": "Four hours a day adds up",
+          "body": "Sean puts it at roughly 100 hours a month. That time could go into family, health or a business."
+        },
+        {
+          "title": "The whole family can move around without a car",
+          "body": "Shops, a cinema and the train are within walking distance, so nobody has to wait for a driver. In Malaysia's heat and rain, a station more than five to ten minutes away on foot hardly counts."
+        },
+        {
+          "title": "It is a good investment afterwards",
+          "body": "Being beside a station and amenities keeps rental demand high. When the children have grown up, he can go back to Kajang and let the apartment."
+        },
+        {
+          "title": "Daily life will feel different",
+          "body": "Apartments mean management rules, group-chat complaints and a longer walk to the car. In return there are facilities and better security."
+        }
+      ],
+      "actions": [
+        "Discuss changing schools and leaving friends behind with your family before you decide.",
+        "Count how many hours a month the commute really takes.",
+        "Choose a project right at the station, or one that doesn't rely on trains at all, not one in between.",
+        "Decide whether to sell, rent out or refinance the landed house.",
+        "Match where you live to how you work now and in the next few years."
+      ],
+      "caveat": "If you are self-employed or rarely go to the office, living further out for more space can make better sense.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #181. The quoted line is verbatim; everything else is paraphrased. Figures are as the viewer stated them in June 2022. The apartment was still under construction at the time.",
+      "askingSeanEpisode": 181,
+      "video": {
+        "id": "F6_bpIABjiU",
+        "title": "ASKING SEAN #181 | I WILL ALWAYS CHOOSE CONVENIENCE",
+        "duration": "13:45",
+        "url": "https://www.youtube.com/watch?v=F6_bpIABjiU"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/landed-suburb-or-city-apartment-commute"
     },
     {
       "id": "large-condo-instead-of-landed",
@@ -12787,6 +14094,59 @@
       "articleUrl": "https://iherng-journal.pages.dev/articles/lppsa-civil-servant-housing-loan"
     },
     {
+      "id": "malay-reserve-townhouse-rental",
+      "series": "iherng-podcast",
+      "title": "Does Malay reserve status hurt the rent on a Mont Kiara townhouse?",
+      "excerpt": "A 31-year-old working in Qatar is about to buy a RM1.9 million Malay reserve townhouse. Sean likes the deal: tenants don't care about the land status, though resale will have fewer buyers.",
+      "date": "2022-06-21",
+      "tag": "Malay reserve land",
+      "question": {
+        "asker": "From H, a viewer working in Qatar",
+        "context": "H is 31, single and earns about RM40,000 a month abroad. His commitments are RM5,400 a month and he owns one house that breaks even. The bank has approved a 90% loan for a RM1.9 million townhouse duplex in Mont Kiara, which stands on Malay reserve land that he is eligible to buy. He may live there with a family one day.",
+        "text": "Should he buy it, and will the Malay reserve status affect renting it out?"
+      },
+      "answer": {
+        "quote": "Malay reserve land will not affect you renting the property out.",
+        "summary": "Go ahead, if his emergency fund and insurance are in place. The status doesn't matter to tenants, rents in the area are strong, and he can afford it. The trade-off is a smaller pool of buyers when he sells."
+      },
+      "reasons": [
+        {
+          "title": "Tenants don't check the land title",
+          "body": "They choose by location, space and rent. Whether a home is Malay reserve, leasehold or commercial doesn't change what they pay, so the rental return stays the same."
+        },
+        {
+          "title": "Resale has fewer buyers",
+          "body": "Only eligible buyers can purchase it, so growth in value may be a little slower than on the open market. Sean doesn't see it as a big problem, and it is also why the price is lower."
+        },
+        {
+          "title": "It is good value for the area",
+          "body": "He compares it with a condo unit of about 800 to 900 sq ft nearby at RM1.2 million. RM1.9 million buys a landed-style home for not much more in instalments."
+        },
+        {
+          "title": "High income can stop suddenly",
+          "body": "He has seen young people take loans far longer than their well-paid careers last. H's total would be only about RM10,000 or RM11,000 a month, which leaves room."
+        }
+      ],
+      "actions": [
+        "Keep at least six months of expenses if you are single, or a year if you have a family.",
+        "Get insurance for yourself and your family before taking a large loan.",
+        "Budget for maintenance, which is higher on a larger landed-style home.",
+        "Compare rents and prices with similar homes nearby before signing the SPA.",
+        "Keep your spending separate from your income, so you have cash when an opportunity comes."
+      ],
+      "caveat": "This works because H can afford to top up the instalment and may live there himself. Sean normally uses the first two 90% loans for high-rise units, which usually give better rental returns.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #182. The quoted line is verbatim; everything else is paraphrased. Figures are as the viewer and Sean stated them in June 2022. Rules on Malay reserve land differ by state, so check with a lawyer before buying or selling.",
+      "askingSeanEpisode": 182,
+      "video": {
+        "id": "zEK2vuwfh-s",
+        "title": "ASKING SEAN #182 | MALAY RESERVED STATUS DOES NOT AFFECT RENT",
+        "duration": "9:58",
+        "url": "https://www.youtube.com/watch?v=zEK2vuwfh-s"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/malay-reserve-townhouse-rental"
+    },
+    {
       "id": "marriage-kids-and-property-portfolio",
       "series": "iherng-podcast",
       "title": "We're getting married and planning kids. How do we keep building our property portfolio?",
@@ -12996,6 +14356,59 @@
         "url": "https://www.youtube.com/watch?v=_G2NgNzgPKE"
       },
       "articleUrl": "https://iherng-journal.pages.dev/articles/negative-cash-flow-new-unit"
+    },
+    {
+      "id": "neighbours-splitting-rooms-for-rent",
+      "series": "iherng-podcast",
+      "title": "Can I stop my neighbours splitting their condo units into rooms?",
+      "excerpt": "About 80 owners in a Bangsar South condo signed up to turn two-bedroom units into four rooms. Sean says a resident's real power is in the house rules and a vote at the AGM.",
+      "date": "2022-02-15",
+      "tag": "Room rentals in your condo",
+      "question": {
+        "asker": "From J, a condo owner who wrote in by email",
+        "context": "J renovated his condo in Bangsar South as a home. An investment company has since signed up owners of about 80 units in the building, and a partner firm is turning two-bedroom units into four rented rooms. J has been told they need no approval from the council or the fire department. He and other residents have engaged lawyers.",
+        "text": "Is this common, and can residents do anything to stop it?"
+      },
+      "answer": {
+        "quote": "The decisions are still made out of majority votes.",
+        "summary": "It is common in investment-heavy buildings and hard to stop, because those investors are owners too. The realistic route is to check the house rules, rally other owners and vote at the AGM, and to act on any tenant who causes damage or a nuisance."
+      },
+      "reasons": [
+        {
+          "title": "Investors are chasing a better return",
+          "body": "A large unit let to one family may not cover the instalment, while separate rooms usually earn more. It is the same home to you and an investment to them."
+        },
+        {
+          "title": "House rules come first",
+          "body": "Some projects ban short-term stays in the rules owners sign before getting the keys. If yours are silent, the owners must decide together."
+        },
+        {
+          "title": "Votes follow share units",
+          "body": "A larger unit pays more maintenance and carries more weight. A developer with many unsold units can also have the biggest say."
+        },
+        {
+          "title": "Unsold units are the warning sign",
+          "body": "When a developer sells leftover units in bulk, the mix of owners changes. Sean avoids some brands for his own home for this reason, though selling out also removes the developer as a competitor when you resell."
+        }
+      ],
+      "actions": [
+        "Read the house rules and by-laws for room rentals, short stays and renovation.",
+        "Attend the AGM, find owners who agree with you and put it to a vote.",
+        "Record any damage, noise or security breach and report it to the management.",
+        "Before buying a home, ask how many units are unsold and how the developer plans to sell them.",
+        "Avoid buildings beside universities or tourist spots if you want quiet."
+      ],
+      "caveat": "Sean gave a layman's view that partitioning rooms needs no special permission. Councils and strata by-laws may require approval, so rely on your lawyer and the local authority, not this summary.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #172. The quoted line is verbatim; everything else is paraphrased. Sean discloses that he is a client of the investment company in this case. Figures are as the viewer stated them in February 2022. The advice to check with the local authority is an editorial note.",
+      "askingSeanEpisode": 172,
+      "video": {
+        "id": "QaQVJOElrtM",
+        "title": "ASKING SEAN #172 | CAN I STOP MY NEIGHBOURS",
+        "duration": "17:29",
+        "url": "https://www.youtube.com/watch?v=QaQVJOElrtM"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/neighbours-splitting-rooms-for-rent"
     },
     {
       "id": "new-baby-investment-strategy",
@@ -14109,6 +15522,59 @@
       "articleUrl": "https://iherng-journal.pages.dev/articles/pause-investing-health-uncertain"
     },
     {
+      "id": "pay-extra-for-unblocked-view",
+      "series": "iherng-podcast",
+      "title": "Is it worth paying RM20,000 more for a unit with a KLCC view?",
+      "excerpt": "A 26-year-old salesperson booked a cheaper unit that faces another block's staircase. Sean would pay the extra, about RM100 a month, because a view makes renting and selling easier.",
+      "date": "2022-05-22",
+      "tag": "Blocked view vs lower price",
+      "question": {
+        "asker": "From C, a viewer who wrote in by email",
+        "context": "C is 26, works in sales for a developer and earns about RM6,000 a month with commission. He has RM100,000 saved and no debts. He has booked a two-bedroom unit of about 670 sq ft on Jalan Tun Razak as an investment at RM460,000. It faces the staircase of the next block and gets little daylight. The same type facing KLCC costs about RM20,000 more. He also asks whether to stay in sales or move into marketing.",
+        "text": "Is the cheaper blocked-view unit a good buy, or is the KLCC view worth the extra money?"
+      },
+      "answer": {
+        "quote": "It just gave me better potential in terms of the exit strategy.",
+        "summary": "Sean would pay the extra RM20,000 if he could afford it, because it adds only about RM100 to the instalment and helps when letting or selling. But the answer depends on the tenant: a view matters for short stays, and hardly at all for room rental."
+      },
+      "reasons": [
+        {
+          "title": "RM20,000 is about RM100 a month",
+          "body": "Turning the price gap into an instalment makes it easier to judge. For that amount the unit has something to look at instead of a fire escape."
+        },
+        {
+          "title": "The rental plan decides its value",
+          "body": "Short-stay guests pay for views. Workers renting a room in the city would rather save RM80 a month on rent."
+        },
+        {
+          "title": "Furnishing follows the tenant too",
+          "body": "Expat families want a proper kitchen and good finishes. Students need a bed, desk, wardrobe and internet. Spending on the wrong things is wasted."
+        },
+        {
+          "title": "More than one plan is safer",
+          "body": "A unit that only suits students, or only long-term families, leaves you stuck if that market slows. Work out plans A, B and C before you buy, not when you collect the keys."
+        }
+      ],
+      "actions": [
+        "Check long-term rents, room rents and nightly rates for the area on the relevant websites.",
+        "Decide who the tenant will be before you choose the unit or the furniture.",
+        "Confirm that the building allows short-term stays before relying on them.",
+        "In your career, learn how a project is developed, not just the fact sheet.",
+        "Choose between sales and marketing by what you enjoy: leading people, or shaping a product."
+      ],
+      "caveat": "If you are on a tight budget and plan to rent by the room, the cheaper unit can still work. Sean's figure for the view is his gut feeling, not a valuation.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #180. The quoted line is verbatim; everything else is paraphrased. Figures are as the viewer and Sean stated them in May 2022; loan rates and rents have changed since.",
+      "askingSeanEpisode": 180,
+      "video": {
+        "id": "VsTWroIOQMI",
+        "title": "ASKING SEAN #180 | ARE VIEWS IMPORTANT FOR APARTMENT?",
+        "duration": "21:24",
+        "url": "https://www.youtube.com/watch?v=VsTWroIOQMI"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/pay-extra-for-unblocked-view"
+    },
+    {
       "id": "price-per-square-foot-explained",
       "series": "buyer-guides",
       "title": "How should I use price per square foot when comparing projects?",
@@ -14526,6 +15992,59 @@
         "url": "https://www.youtube.com/watch?v=3qT0ZEAH7vM"
       },
       "articleUrl": "https://iherng-journal.pages.dev/articles/property-versus-fixed-deposit"
+    },
+    {
+      "id": "property-vs-stocks-over-30-years",
+      "series": "iherng-podcast",
+      "title": "Over 30 years, can property really beat RM1 million in stocks?",
+      "excerpt": "A viewer doubts that rent can cover the costs and wonders if stocks would do better over 30 years. Sean says it depends on which investment you know, and how much cash you start with.",
+      "date": "2022-02-23",
+      "tag": "Property vs the stock market",
+      "question": {
+        "asker": "From T, a viewer who wrote in by email",
+        "context": "T has watched Sean's videos and looked at subsale listings, but can't find a property whose rent covers its instalment. After interest, taxes, repairs and inflation, he doubts there is a meaningful return after 30 years, and wonders whether RM1 million invested in stocks would do just as well.",
+        "text": "Can property really make money over 30 years, compared with investing the same amount in stocks?"
+      },
+      "answer": {
+        "quote": "It depends on which asset class works best for you.",
+        "summary": "Yes, it can, because a tenant pays down the loan while you put in only a fraction of the price. But if you really have RM1 million and are skilled at stocks, stocks may suit you better. Choose the one you understand and can live with."
+      },
+      "reasons": [
+        {
+          "title": "Few people start with RM1 million",
+          "body": "A property needs roughly 18% for a subsale purchase, or a few per cent with some new launches. The rest comes from the bank, on the strength of your income."
+        },
+        {
+          "title": "The tenant builds your equity",
+          "body": "On his rough figures, Sean's first apartment cost about RM300,000 with about RM50,000 of his own money. Ten years later it might sell for RM450,000 and leave about RM230,000 after the loan."
+        },
+        {
+          "title": "Good deals aren't sitting on the portals",
+          "body": "Listings and sales galleries show retail prices. Better ones come through area-specialist agents, urgent sellers and group purchases, and go to buyers who are ready to act."
+        },
+        {
+          "title": "Temperament matters",
+          "body": "Stocks need study and attention, and their swings affect his work. A tenanted property lets him get on with life, with a manager handling repairs."
+        }
+      ],
+      "actions": [
+        "Count every cost: instalment, maintenance, taxes, repairs and empty months.",
+        "Get to know agents who specialise in one area, and show them you are serious.",
+        "Decide how much monthly top-up you can accept, and for how long.",
+        "Improve the unit, or change how it is let, before writing it off.",
+        "If you don't know any one investment well, spread your money."
+      ],
+      "caveat": "A home you live in is a cost, not an investment, so compare like with like. Most of Sean's own wealth was in property at the time, which shapes his view.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #173. The quoted line is verbatim; everything else is paraphrased. Sean mentions paid group-purchase schemes, which he uses himself, and also crypto and luxury watches; he says none of this is professional financial advice. Figures are his in February 2022, when interest rates were unusually low.",
+      "askingSeanEpisode": 173,
+      "video": {
+        "id": "OAeKPRI2YRA",
+        "title": "ASKING SEAN #173 | CAN PROPERTY REALLY MAKE MONEY?",
+        "duration": "20:07",
+        "url": "https://www.youtube.com/watch?v=OAeKPRI2YRA"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/property-vs-stocks-over-30-years"
     },
     {
       "id": "rebuilding-a-portfolio-at-43",
@@ -15322,6 +16841,59 @@
       "articleUrl": "https://iherng-journal.pages.dev/articles/retire-at-40-on-rental-income"
     },
     {
+      "id": "retire-at-45-on-rental-income",
+      "series": "iherng-podcast",
+      "title": "Can I retire at 45 and live on rental income alone?",
+      "excerpt": "A 28-year-old in Penang wants to stop work at 45 and live off two or three more properties. Sean says it is hard: the loans outlast the salary, and RM500 a month won't carry a family.",
+      "date": "2022-02-03",
+      "tag": "Rental income for retirement",
+      "question": {
+        "asker": "From Y, a viewer from Penang",
+        "context": "Y is 28, earns RM8,500 a month and supports his wife and son. He owns a fully paid apartment that rents for RM500 a month, and has bought a landed home in Batu Kawan to move into in 2024. He wants two or three more properties, possibly using EPF money, so that rent can support them after he stops work at 45. He doesn't trust fixed deposits or unit trusts.",
+        "text": "Is living on rental income alone realistic, and should he use his EPF to buy more property?"
+      },
+      "answer": {
+        "quote": "Great deals are crafted. It doesn't appear just like that in front of you.",
+        "summary": "It is possible, but not easily, and not on his current path. The rent left after every instalment has to cover the family's living costs, while loans taken at 28 can run to 63. He should put his locked-up money to work and build an income he enjoys, instead of planning to stop."
+      },
+      "reasons": [
+        {
+          "title": "A paid-up flat can be lazy money",
+          "body": "RM500 a month is only RM6,000 a year on a property he owns outright. Sean would refinance and use the cash for units with better rent, if the homework supports it."
+        },
+        {
+          "title": "The loans last longer than the job",
+          "body": "If he stops at 45, there could be 18 years of instalments left. Investors who live on rent often rent their own homes too, and most of them still work."
+        },
+        {
+          "title": "The third property is where people get stuck",
+          "body": "From the third home loan, the limit is usually 70%. On a RM600,000 unit with a 10% discount, that still means finding about RM120,000 in cash."
+        },
+        {
+          "title": "Retiring at 45 could mean 45 more years to fund",
+          "body": "Sean thinks that is too early. He would rather turn a hobby into something that pays, and let property cover its own costs."
+        }
+      ],
+      "actions": [
+        "Work out your monthly living costs, and how much rent would remain after all instalments and fees.",
+        "Ask your bank what refinancing the paid-up apartment would release and cost.",
+        "Use EPF only if you are confident of earning more than its dividend.",
+        "Check your credit report regularly and pay every loan and card on time.",
+        "Start building a hobby or side business now, while you still have a salary."
+      ],
+      "caveat": "Sean is comfortable with debt and wasn't planning to retire himself. Buying jointly with a relative or friend can get round loan limits, but he warns it can get messy.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #170. The quoted line is verbatim; everything else is paraphrased. Sean says he is a client of FAR Capital, a bulk-purchase company, and suggests such groups for finding deals; he also mentions crypto as something to explore. The 85% loan he mentions for some third homes was a temporary measure. Loan limits, EPF rules and returns are as stated in February 2022.",
+      "askingSeanEpisode": 170,
+      "video": {
+        "id": "y19qGTDyWZc",
+        "title": "ASKING SEAN #170 | RETIRE ONLY WITH RENTAL INCOME",
+        "duration": "17:40",
+        "url": "https://www.youtube.com/watch?v=y19qGTDyWZc"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/retire-at-45-on-rental-income"
+    },
+    {
       "id": "retiring-with-six-properties",
       "series": "iherng-podcast",
       "title": "We'll retire with six properties. What should we sell, and when?",
@@ -15428,6 +17000,59 @@
       "articleUrl": "https://iherng-journal.pages.dev/articles/returning-home-to-retire-portfolio"
     },
     {
+      "id": "returning-malaysians-buy-kl-property",
+      "series": "iherng-podcast",
+      "title": "We're moving home from overseas. Is it a good time to buy in KL?",
+      "excerpt": "A Sarawakian couple working in China want two properties before they return. Sean says timing starts with your own readiness, then explains what to buy and how to manage it from abroad.",
+      "date": "2022-02-10",
+      "tag": "Overseas buyers and timing",
+      "question": {
+        "asker": "From F, a viewer who wrote in by email",
+        "context": "F and his wife are Sarawakians in their late 40s who have worked in China for years. They own a fully paid apartment in Kuching where his parents live, and have a daughter studying in Singapore. They plan to come home for good but haven't decided between East and West Malaysia. They can afford two more properties and hope for a rental return of 4% to 5% in KL.",
+        "text": "Is this the right time to buy, what should they buy in KL, and how can they handle it from overseas?"
+      },
+      "answer": {
+        "quote": "It really depends on how well you know the game.",
+        "summary": "There is no single right time. Sean was positive about the market in early 2022, but the first question is whether you are ready. For rent, buy where jobs, trains and shops are, learn the basics first, and use reliable people if you can't be there."
+      },
+      "reasons": [
+        {
+          "title": "Start with yourself, then the area, then the economy",
+          "body": "Can you commit for decades, and does it suit your cash flow? After that, one city can be booming while another is stuck, so national headlines tell you little."
+        },
+        {
+          "title": "Rent follows jobs",
+          "body": "He looks for lots of jobs and people, an MRT station, and a mall or shops nearby in an area that is already lived in. Those places can be crowded, and aren't always where you would raise a family."
+        },
+        {
+          "title": "Your entry price decides your return",
+          "body": "Developers, subsale owners, auctions and group purchases can all give different prices for similar homes. Know each route before you choose one."
+        },
+        {
+          "title": "Being abroad makes mistakes expensive",
+          "body": "He has heard from viewers misled by agents or left by contractors who took payment and disappeared. Firms now handle furnishing, letting and management for overseas owners, for a fee."
+        }
+      ],
+      "actions": [
+        "Decide which purchase is for living in and which is for rent.",
+        "Learn the local terms: strata or landed, square feet, maintenance fees, leasehold and freehold.",
+        "Compare rents and transacted prices in two or three areas before choosing a project.",
+        "Check the track record of any agent, contractor or manager before you pay them.",
+        "Spend time in KL before buying a home to live in."
+      ],
+      "caveat": "Sean's optimism was about 2022, when loan rates were around 3% and building costs were rising. It isn't a forecast for today.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #171. The quoted line is verbatim; everything else is paraphrased. Sean says he works at The Makeover Guys, a furnishing company that also arranges letting for overseas owners, and is a client of FAR Capital, a bulk-purchase company; he recommends both. Interest rates and loan rules have changed since February 2022.",
+      "askingSeanEpisode": 171,
+      "video": {
+        "id": "bro2FVu5vLc",
+        "title": "ASKING SEAN #171 | MALAYSIA PROPERTY OUTLOOK 2022",
+        "duration": "16:20",
+        "url": "https://www.youtube.com/watch?v=bro2FVu5vLc"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/returning-malaysians-buy-kl-property"
+    },
+    {
       "id": "rm1-million-to-invest-in-property",
       "series": "iherng-podcast",
       "title": "I have RM1 million to invest in property. How would Sean structure it?",
@@ -15479,6 +17104,59 @@
         "url": "https://www.youtube.com/watch?v=crWqUyjSQYE"
       },
       "articleUrl": "https://iherng-journal.pages.dev/articles/rm1-million-to-invest-in-property"
+    },
+    {
+      "id": "rm3000-salary-rent-to-own-investment",
+      "series": "iherng-podcast",
+      "title": "I earn RM3,000. Should I invest in a RM666,000 KL condo?",
+      "excerpt": "An Ipoh viewer earning RM3,000 is offered a KL condo through a bank's rent-to-own scheme. Sean advises against it: the instalment would later take almost her whole salary.",
+      "date": "2022-07-29",
+      "tag": "Investing beyond your means",
+      "question": {
+        "asker": "From A, a viewer who wrote in",
+        "context": "A is 32, newly married and living in Ipoh, with a salary of RM3,000 and no experience in property. An agent suggested a RM666,000, 812 sq ft condo near Mid Valley, due in 2026, using a bank's rent-to-own scheme. She would pay about RM1,400 to RM1,500 a month for five years, then decide whether to buy at about RM2,900 a month. Two-bedroom rents nearby looked like RM2,500 to RM3,300.",
+        "text": "Can the rent support the instalment, and should she go ahead with this as her first investment?"
+      },
+      "answer": {
+        "quote": "Why are we still trying to buy properties that we cannot afford?",
+        "summary": "No. The property is beyond her income, she hasn't seen the site, and the likely gain over the scheme's five years is too small for the risk. She should look for something she can afford, or raise her income first."
+      },
+      "reasons": [
+        {
+          "title": "The instalment would swallow her salary",
+          "body": "After the first five years the payment jumps to about RM2,900, close to everything she earns today. Unless she is confident of roughly doubling her income, that is a heavy risk."
+        },
+        {
+          "title": "The profit is thin even if it goes well",
+          "body": "Sean allows about RM40,000 for furnishing, plus maintenance and agent fees. Even at RM3,300 rent, he estimates only about RM10,000 to RM12,000 over five years, on top of the years of construction."
+        },
+        {
+          "title": "She hasn't visited the site",
+          "body": "The rent she quotes belongs to condos within walking distance of offices. Being 200 m from a station on a map says nothing about what the walk or the surroundings are really like."
+        },
+        {
+          "title": "The person advising her gets paid if she signs",
+          "body": "An agent isn't wrong to sell, and Sean says he used to be one, but checking the numbers is the buyer's own job."
+        }
+      ],
+      "actions": [
+        "Wait until your income is around RM5,000 and you have six months of emergency savings.",
+        "Get your own medical and life cover in place first.",
+        "If you still want to invest, look for a unit of about RM300,000 whose rent covers the instalment.",
+        "Visit the site and walk the route to the station and offices before trusting any rent estimate.",
+        "Otherwise, spend on yourself first and raise your monthly income."
+      ],
+      "caveat": "The same property could suit someone earning RM8,000 to RM10,000 who can absorb the downside. The scheme itself is meant to help families own a home, and its terms may have changed.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #185. The quoted line is verbatim; everything else is paraphrased. Figures are as the viewer and Sean stated them in July 2022. The rent-to-own scheme's payments and rules, and interest rates, may have changed since.",
+      "askingSeanEpisode": 185,
+      "video": {
+        "id": "uQzod0B9Myg",
+        "title": "ASKING SEAN #185 | USING ENTIRE SALARY FOR INSTALLMENT",
+        "duration": "11:14",
+        "url": "https://www.youtube.com/watch?v=uQzod0B9Myg"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/rm3000-salary-rent-to-own-investment"
     },
     {
       "id": "second-property-subsale-cheras",
@@ -15693,6 +17371,59 @@
       "articleUrl": "https://iherng-journal.pages.dev/articles/sell-at-loss-or-rent-out"
     },
     {
+      "id": "sell-far-landed-house-before-buying",
+      "series": "iherng-podcast",
+      "title": "Should I sell my old house first, or buy the new condo first?",
+      "excerpt": "A couple renovated a landed house in Rimbayu but rarely stay there. They want a KL condo due in 2025. Sean says decide first whether you want a fast sale or the best price.",
+      "date": "2022-03-22",
+      "tag": "Selling a house you don't use",
+      "question": {
+        "asker": "From F, a viewer who wrote in by email",
+        "context": "F and his wife bought and renovated a landed house in Bandar Rimbayu, then found it too far from everything they do. They still live with his in-laws in Bangsar, close to their work in KL, and visit the house now and then. They are considering a new condo in Mont Kiara that will be completed in 2025.",
+        "text": "When should they list the old house, and should they buy the new one before or after selling it?"
+      },
+      "answer": {
+        "quote": "The priorities will determine the strategy.",
+        "summary": "If their work will stay in KL, Sean would sell. The new instalments really bite only after completion, so they have until about 2025 to sell. Price it to sell quickly, or hold out for a better figure if they can afford the wait."
+      },
+      "reasons": [
+        {
+          "title": "Price decides how long it takes",
+          "body": "A house listed near recent transacted prices should find a buyer in about three months. If nobody bites by then, the price is wrong or there is no demand."
+        },
+        {
+          "title": "The paperwork takes months too",
+          "body": "After a buyer agrees, expect another four to six months for the banks, lawyers and land office."
+        },
+        {
+          "title": "Renovation rarely comes back in full",
+          "body": "The market price and the bank's valuation can be far apart, and renovation may only count for the first two or three years. Buyers can usually borrow only against the valuation."
+        },
+        {
+          "title": "An empty house keeps costing you",
+          "body": "You pay instalments and upkeep, and leaks or pests go unnoticed. That money could be earning rent elsewhere."
+        }
+      ],
+      "actions": [
+        "Confirm that your workplace is likely to stay where it is.",
+        "Get two figures: recent transacted prices nearby and a bank valuation.",
+        "Choose your priority, speed or price, before setting the asking price.",
+        "List early enough to allow for about three months of selling and up to six months of paperwork.",
+        "Work out whether you could pay both instalments if the house hasn't sold by completion."
+      ],
+      "caveat": "Selling within five years of buying usually means paying property gains tax. Before you buy any home, test the trip on a weekday and at the weekend.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #175. The quoted line is verbatim; everything else is paraphrased. Sean had just sold his own first property at a loss on paper. Figures and timings are his in March 2022; property gains tax rules have changed over the years, so check the current ones.",
+      "askingSeanEpisode": 175,
+      "video": {
+        "id": "NT-UpfaSdcs",
+        "title": "ASKING SEAN #175 | WHEN DO I SELL MY HOUSE?",
+        "duration": "14:25",
+        "url": "https://www.youtube.com/watch?v=NT-UpfaSdcs"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/sell-far-landed-house-before-buying"
+    },
+    {
       "id": "sell-leasehold-house-at-60",
       "series": "iherng-podcast",
       "title": "Should my mother sell her leasehold house before the lease gets too short?",
@@ -15797,6 +17528,59 @@
         "url": "https://www.youtube.com/watch?v=yupsg7LgxI4"
       },
       "articleUrl": "https://iherng-journal.pages.dev/articles/sell-or-refinance-to-fund-education"
+    },
+    {
+      "id": "sell-stocks-to-buy-family-property-share",
+      "series": "iherng-podcast",
+      "title": "Should I sell my stocks to buy out half of a family apartment?",
+      "excerpt": "A 26-year-old wants to cash in his shares and buy his future father-in-law's half of an old, leaking flat. Sean sides with the girlfriend: sell it, and use a loan for another unit.",
+      "date": "2022-01-13",
+      "tag": "Buying a relative's share",
+      "question": {
+        "asker": "From G, a viewer who wrote in by email",
+        "context": "G is 26, self-employed, earns about RM48,000 a year and has about RM150,000 invested, mostly in stocks. His girlfriend inherited half of an 18-year-old leasehold apartment, and her father, who lives overseas, owns the other half. It is empty and leaking. Similar units ask RM350,000 to RM400,000 and rent for about RM1,500 furnished. She wants to sell it, but G is thinking of buying her father's share once they are married.",
+        "text": "Should he sell his stocks to buy the half share, and would a bank lend for it?"
+      },
+      "answer": {
+        "quote": "I will agree with your girlfriend to actually sell the property.",
+        "summary": "Sell it on the open market. Buying the share would lock almost all his money into one ageing flat and a family negotiation. If he likes the numbers, he could buy another unit in the same development with a loan and keep most of his stocks."
+      },
+      "reasons": [
+        {
+          "title": "Use cash for stocks and credit for property",
+          "body": "Stocks need your own money, while a bank will fund up to 90% of a home. Paying cash for a property gives up that advantage."
+        },
+        {
+          "title": "Banks want clear ownership",
+          "body": "Sean doesn't expect a bank to lend against half a property, because it needs control of the whole title. Nor could the loan be in his name while the property is in hers."
+        },
+        {
+          "title": "Family deals blur easily",
+          "body": "The price can change halfway, and nobody wants to argue over it. A sale to a stranger is a clean break."
+        },
+        {
+          "title": "The sums work better with another unit",
+          "body": "A RM400,000 subsale needs about 18%, or RM72,000, plus RM20,000 to RM30,000 for furnishing. He would still have money invested while the rent supports the loan."
+        }
+      ],
+      "actions": [
+        "Agree with your partner what you both want before discussing it with her family.",
+        "Get the flat valued, and find out the cost of fixing the leak.",
+        "If you sell, use a lawyer and get all owners to agree on the price in writing.",
+        "If you want to invest, compare units in the same area that you can finance normally.",
+        "Avoid borrowing to trade shares unless you fully understand margin."
+      ],
+      "caveat": "Lending rules differ between banks, so ask before ruling anything out. Sean's sums leave out some costs and assume the unit is let.",
+      "basis": "captions",
+      "sourceNote": "Summarised from Sean's full English captions for Asking Sean #167. The quoted line is verbatim; everything else is paraphrased. Sean promotes The Makeover Guys, the furnishing company where he works. Figures are as stated in January 2022; loan rates, EPF withdrawal rules and prices have changed since.",
+      "askingSeanEpisode": 167,
+      "video": {
+        "id": "gOfhhSQ7Hsk",
+        "title": "ASKING SEAN #167 | SELL STOCKS TO BUY PROPERTY?",
+        "duration": "13:00",
+        "url": "https://www.youtube.com/watch?v=gOfhhSQ7Hsk"
+      },
+      "articleUrl": "https://iherng-journal.pages.dev/articles/sell-stocks-to-buy-family-property-share"
     },
     {
       "id": "selling-family-home-to-clear-debt",

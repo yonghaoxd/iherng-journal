@@ -3,6 +3,12 @@
     "affordable-housing-rumawip": {
       "hash": "46fac98b3644"
     },
+    "all-savings-old-landed-or-new-condo": {
+      "hash": "e37a9c66ff0f"
+    },
+    "almost-40-first-home-or-business": {
+      "hash": "33bd4a76bbb1"
+    },
     "ancestral-landed-home-with-twins-coming": {
       "hash": "6b099ef5e904"
     },
@@ -17,6 +23,9 @@
     },
     "bank-value-vs-market-value": {
       "hash": "b4c9c779ae6f"
+    },
+    "booked-condo-in-a-rush-fomo": {
+      "hash": "51adddc233c6"
     },
     "booking-fee-refund": {
       "hash": "c2bb80d5c865"
@@ -36,8 +45,14 @@
     "bulk-purchase-second-property": {
       "hash": "be30bdba9d90"
     },
+    "buy-home-or-investment-when-unsure": {
+      "hash": "6bbd60f8f567"
+    },
     "buy-now-to-retire-in-later": {
       "hash": "f319c60f5900"
+    },
+    "buy-smaller-home-then-upgrade-semi-d": {
+      "hash": "7bc61772a0ae"
     },
     "buying-auction-property": {
       "hash": "4f342d8da4e0"
@@ -123,6 +138,9 @@
     "failed-airbnb-studio-investment": {
       "hash": "5e6d00eb7df9"
     },
+    "father-transferring-leasehold-house": {
+      "hash": "b7266574b36f"
+    },
     "fathers-gift-for-first-property": {
       "hash": "2b41c639ec44"
     },
@@ -134,6 +152,9 @@
     },
     "fire-insurance-for-landed-homes": {
       "hash": "633a23fe7f40"
+    },
+    "first-home-85-percent-rent-rule": {
+      "hash": "0a219036e2e2"
     },
     "first-home-at-auction": {
       "hash": "42f303e8eb4d"
@@ -219,6 +240,9 @@
     "how-to-calculate-rental-roi": {
       "hash": "91a3a3979dc6"
     },
+    "inheritance-settle-loan-or-invest": {
+      "hash": "e1201859dbb0"
+    },
     "inherited-house-sell-or-keep": {
       "hash": "0acd25b963d5"
     },
@@ -227,6 +251,9 @@
     },
     "inherited-three-properties-at-23": {
       "hash": "b0f010bfffed"
+    },
+    "interest-only-loan-car-loan-furnishing": {
+      "hash": "b45f34bd1c18"
     },
     "invest-first-or-save-for-dream-home": {
       "hash": "b624650e727e"
@@ -239,6 +266,9 @@
     },
     "investing-in-uk-vs-malaysia": {
       "hash": "057b5ba9b9d6"
+    },
+    "investment-property-at-26-low-savings": {
+      "hash": "d255dfe106a2"
     },
     "johor-rts-or-klang-valley-first-buy": {
       "hash": "754e2d1b3b0e"
@@ -257,6 +287,9 @@
     },
     "landed-home-labels-and-guarded-areas": {
       "hash": "d204555f6d15"
+    },
+    "landed-suburb-or-city-apartment-commute": {
+      "hash": "8b8546ca00e9"
     },
     "large-condo-instead-of-landed": {
       "hash": "d5a2efde5abb"
@@ -294,6 +327,9 @@
     "lppsa-civil-servant-housing-loan": {
       "hash": "5e253eed58eb"
     },
+    "malay-reserve-townhouse-rental": {
+      "hash": "cc6d931460dc"
+    },
     "marriage-kids-and-property-portfolio": {
       "hash": "1006aa34c997"
     },
@@ -305,6 +341,9 @@
     },
     "negative-cash-flow-new-unit": {
       "hash": "c336780f79a1"
+    },
+    "neighbours-splitting-rooms-for-rent": {
+      "hash": "e4e5496b2111"
     },
     "new-baby-investment-strategy": {
       "hash": "9c889dcf9acf"
@@ -369,6 +408,9 @@
     "pause-investing-health-uncertain": {
       "hash": "440e21904ef2"
     },
+    "pay-extra-for-unblocked-view": {
+      "hash": "ec757a53f26e"
+    },
     "price-per-square-foot-explained": {
       "hash": "e997e9c796af"
     },
@@ -392,6 +434,9 @@
     },
     "property-versus-fixed-deposit": {
       "hash": "c69217370f69"
+    },
+    "property-vs-stocks-over-30-years": {
+      "hash": "b45ff809c57b"
     },
     "rebuilding-a-portfolio-at-43": {
       "hash": "f57a9db577f0"
@@ -438,14 +483,23 @@
     "retire-at-40-on-rental-income": {
       "hash": "4b5869e8b66b"
     },
+    "retire-at-45-on-rental-income": {
+      "hash": "d7b42a2d87ce"
+    },
     "retiring-with-six-properties": {
       "hash": "3bae155f86d6"
     },
     "returning-home-to-retire-portfolio": {
       "hash": "8fd5793aeb6e"
     },
+    "returning-malaysians-buy-kl-property": {
+      "hash": "49c5ab3c9787"
+    },
     "rm1-million-to-invest-in-property": {
       "hash": "dca87bcf6669"
+    },
+    "rm3000-salary-rent-to-own-investment": {
+      "hash": "70ce32ac52af"
     },
     "second-property-subsale-cheras": {
       "hash": "a83d2948c589"
@@ -459,11 +513,17 @@
     "sell-at-loss-or-rent-out": {
       "hash": "09657d57c156"
     },
+    "sell-far-landed-house-before-buying": {
+      "hash": "90cfe98c7b18"
+    },
     "sell-leasehold-house-at-60": {
       "hash": "398ff4354c56"
     },
     "sell-or-refinance-to-fund-education": {
       "hash": "82e73baf28dc"
+    },
+    "sell-stocks-to-buy-family-property-share": {
+      "hash": "3860332d9715"
     },
     "selling-family-home-to-clear-debt": {
       "hash": "171b3e2695ab"
